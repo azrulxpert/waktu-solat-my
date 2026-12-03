@@ -19,3 +19,6 @@ Fasa 2B.3: Adaptive Alignment. Green = compass alignment only, not verified qibl
 
 Fasa 2B.4 — Dual-State Adaptive Alignment
 Hijau hanya penjajaran sasaran paparan, bukan pengesahan kiblat. Rujukan utara dan GPS dilaporkan berasingan; ketepatan sensor rendah masih menyekat hijau. Toleransi 3 darjah, kestabilan 700 ms. Amaran kekal. Gunakan alias preview sama. sw.js tidak diubah.
+
+
+Fasa 3A: 30 entri dalam 10 kategori; Arab, Rumi, maksud Melayu olahan, rujukan. Dua entri menggunakan lafaz perlindungan sama untuk konteks berlainan. Petikan dilabel. Semakan agama/editorial sebelum produksi disarankan. Buka online sekali pada alias dev-v22 untuk cache HTML terkini; kemudian uji offline. Carian, kegemaran dan poster ditangguh ke 3B. sw.js tidak berubah.
