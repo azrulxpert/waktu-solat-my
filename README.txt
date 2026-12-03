@@ -4,3 +4,5 @@ Ikon Kaabah, apple-touch-icon PNG, timeout AbortController, dark mode, ikon PNG 
 Offline Engine V2.1.1 dan LocalStorage dikekalkan. Ikon/manifest lama mungkin kekal dalam cache PWA sedia ada; uji pada pemasangan preview baharu.
 Sensor kompas sebenar: Fasa 2B.
 Proxpert Design (MY)
+
+Fasa 2A.2: modern dial; direct coordinate rendering for direction marker. Offline Engine unchanged.
