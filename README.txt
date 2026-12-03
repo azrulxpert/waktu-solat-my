@@ -8,3 +8,6 @@ Proxpert Design (MY)
 Fasa 2A.2: modern dial; direct coordinate rendering for direction marker. Offline Engine unchanged.
 
 Fasa 2B: live compass opt-in; iOS permission, absolute Android events, portrait flat only. North reference user-confirmed; optional manual declination. Green requires fresh GPS <=100m, reported sensor accuracy <=5 degrees, alignment <=3 degrees for 700ms. Android may not report accuracy: gold estimate only. No automatic magnetic model. Offline engine unchanged. Physical UAT pending.
+
+V2.2 Fasa 2B.1 - Smart Alignment UX
+Fixed target, live residual angle, gold/amber/green status and explicit quality reasons. Static fallback remains. No automatic magnetic declination. Device UAT required.
