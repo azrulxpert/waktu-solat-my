@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Waktu Solat Malaysia &amp; 1 Hadis 1 Hari — Liquid Edition</title>
+
+  <!-- Tetapan PWA: Skrin Penuh, Warna Bar Status & Ikon Aplikasi Telefon -->
+  <meta id="metaThemeColor" name="theme-color" content="#eaf6f3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Waktu Solat MY" />
+  <link id="pwaFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%230891b2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='34' fill='url(%23g)'/%3E%3Cpath d='M86 73.5A30 30 0 1 1 53.5 34a23.5 23.5 0 0 0 32.5 39.5z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%230891b2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='34' fill='url(%23g)'/%3E%3Cpath d='M86 73.5A30 30 0 1 1 53.5 34a23.5 23.5 0 0 0 32.5 39.5z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="pwaManifestLink" rel="manifest" href="" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Rumi Moden) & Amiri (Teks Arab Klasik) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. PEMBOLEH UBAH TEMA (CSS VARIABLES - MOD CERAH & MOD GELAP)
+       ========================================================================== */
+    :root {
+      --bg-base: #eaf6f3;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #d8f5ec 0%, #eaf6f3 50%, #e0f2fe 100%);
+      --blob-1: #10b981;
+      --blob-2: #06b6d4;
+      --blob-3: #34d399;
+      --blob-4: #38bdf8;
+      --blob-opacity: 0.42;
+
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 18px 40px -12px rgba(6, 78, 59, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+
+      --text-primary: #0b2922;
+      --text-secondary: #3f635a;
+      --text-muted: #64847b;
+
+      --accent: #059669;
+      --accent-2: #0891b2;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.12);
+
+      --radius-liquid: 32px;
+      --radius-pill: 999px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #061317;
+      --bg-gradient: radial-gradient(circle at 20% 15%, #0a262c 0%, #061317 55%, #071522 100%);
+      --blob-1: #059669;
+      --blob-2: #0284c7;
+      --blob-3: #0d9488;
+      --blob-4: #d97706;
+      --blob-opacity: 0.35;
+
+      --glass-bg: rgba(11, 30, 36, 0.58);
+      --glass-bg-strong: rgba(14, 38, 46, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7d7ca;
+      --text-muted: #6fa396;
+
+      --accent: #34d399;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+      --accent-glow: rgba(52, 211, 153, 0.32);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.15);
+    }
+
+    /* ==========================================================================
+       2. RESET & ASAS SUSUN ATUR
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background-color 0.5s var(--smooth), color 0.4s var(--smooth);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       3. LATAR BELAKANG GOOEY / LIQUID METABALLS (SVG FILTER)
+       ========================================================================== */
+    .svg-filters {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .liquid-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      filter: url('#gooey-bg');
+      opacity: var(--blob-opacity);
+      transition: opacity 0.6s ease;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, border-radius;
+    }
+
+    .blob-1 {
+      width: 42vmax;
+      height: 42vmax;
+      background: linear-gradient(135deg, var(--blob-1), var(--blob-3));
+      top: -10vmax;
+      left: -8vmax;
+      animation: floatBlob1 18s ease-in-out infinite alternate, morphBlob 11s ease-in-out infinite;
+    }
+
+    .blob-2 {
+      width: 38vmax;
+      height: 38vmax;
+      background: linear-gradient(135deg, var(--blob-2), var(--blob-4));
+      top: 18vh;
+      right: -10vmax;
+      animation: floatBlob2 21s ease-in-out infinite alternate, morphBlob 14s ease-in-out infinite reverse;
+    }
+
+    .blob-3 {
+      width: 34vmax;
+      height: 34vmax;
+      background: linear-gradient(135deg, var(--blob-3), var(--blob-2));
+      bottom: -12vmax;
+      left: 22vw;
+      animation: floatBlob3 16s ease-in-out infinite alternate, morphBlob 12s ease-in-out infinite;
+    }
+
+    .blob-4 {
+      width: 24vmax;
+      height: 24vmax;
+      background: linear-gradient(135deg, var(--blob-1), var(--blob-2));
+      top: 45vh;
+      left: 38vw;
+      animation: floatBlob4 14s ease-in-out infinite alternate, morphBlob 9s ease-in-out infinite;
+    }
+
+    @keyframes floatBlob1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(16vw, 12vh) scale(1.12); }
+      100% { transform: translate(8vw, 24vh) scale(0.95); }
+    }
+
+    @keyframes floatBlob2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(-18vw, 10vh) scale(1.08); }
+      100% { transform: translate(-10vw, -12vh) scale(0.92); }
+    }
+
+    @keyframes floatBlob3 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(14vw, -18vh) scale(1.15); }
+      100% { transform: translate(-12vw, -8vh) scale(0.98); }
+    }
+
+    @keyframes floatBlob4 {
+      0%   { transform: translate(0, 0) scale(0.9); }
+      50%  { transform: translate(-14vw, -14vh) scale(1.2); }
+      100% { transform: translate(12vw, 10vh) scale(1); }
+    }
+
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%; }
+      33%      { border-radius: 42% 58% 38% 62% / 58% 42% 58% 42%; }
+      66%      { border-radius: 64% 36% 52% 48% / 38% 62% 48% 52%; }
+    }
+
+    /* ==========================================================================
+       4. BEKAS UTAMA & KAD KACA CECAIR (LIQUID GLASSMORPHISM)
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .liquid-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-liquid);
+      box-shadow: var(--glass-shadow);
+      padding: 22px;
+      transition: transform 0.4s var(--spring), background 0.4s ease, border-color 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       5. BAR ATAS (HEADER: PEMILIH ZON & TOGOL GOOEY TEMA)
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      animation: morphBlob 8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 240px;
+    }
+
+    .zone-select-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .zone-trigger-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-pill);
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s var(--smooth);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      text-align: left;
+    }
+
+    .zone-trigger-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .zone-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .zone-trigger-left svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .zone-trigger-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .zone-chevron {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* Butang Togol Tema Bergaya Cecair (Gooey Toggle) */
+    .gooey-theme-btn {
+      position: relative;
+      width: 64px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s var(--spring);
+      flex-shrink: 0;
+    }
+
+    .gooey-theme-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .gooey-theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    .theme-thumb {
+      position: absolute;
+      left: 4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 4px 12px var(--accent-glow);
+      transition: transform 0.55s var(--spring), border-radius 0.4s ease;
+    }
+
+    [data-theme="dark"] .theme-thumb {
+      transform: translateX(28px);
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.45);
+    }
+
+    .gooey-theme-btn:active .theme-thumb {
+      width: 34px;
+      border-radius: 40% 60% 60% 40%;
+    }
+
+    .theme-icon {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      z-index: 1;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       6. KAD UTAMA (HERO: JAM, TARIKH, & KIRAAN DETIK CECAIR)
+       ========================================================================== */
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 26px 24px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-card {
+        grid-template-columns: 1.2fr 1fr;
+        padding: 32px 30px;
+      }
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-badge.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .live-clock {
+      font-size: clamp(2.6rem, 7vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--text-primary) 25%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-stack {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .date-masihi {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .date-hijri {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Kotak Kiraan Detik dengan Kesan Ombak Cecair (Liquid Wave Fill) */
+    .countdown-vessel {
+      position: relative;
+      border-radius: 28px;
+      padding: 22px 20px;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .liquid-wave-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 35%;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.24));
+      transition: height 1s var(--smooth);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .liquid-wave-fill::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: -50%;
+      width: 200%;
+      height: 32px;
+      background: radial-gradient(circle at 50% 100%, transparent 45%, rgba(16, 185, 129, 0.14) 46%);
+      background-size: 48px 32px;
+      animation: waveSlide 6s linear infinite;
+    }
+
+    @keyframes waveSlide {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(48px); }
+    }
+
+    .countdown-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .next-prayer-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .next-prayer-at {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .countdown-timer {
+      font-size: 1.75rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    .progress-caption {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       7. SUSUN ATUR DUA LAJUR (JADUAL WAKTU SOLAT & KAD 1 HADIS 1 HARI)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Senarai Waktu Solat */
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: opacity 0.3s ease;
+    }
+
+    .prayer-list.loading-pulse {
+      opacity: 0.55;
+    }
+
+    .prayer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 22px;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid transparent;
+      transition: transform 0.35s var(--spring), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prayer-row:hover {
+      transform: translateX(4px) scale(1.01);
+      border-color: var(--glass-border);
+    }
+
+    .prayer-row.is-current {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 14px 28px -8px var(--accent-glow);
+      transform: scale(1.02);
+    }
+
+    .prayer-row.is-next {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
+    }
+
+    .prayer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prayer-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 56% 44% 52% 48% / 46% 56% 44% 54%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: transform 0.4s var(--spring);
+    }
+
+    .prayer-row.is-current .prayer-icon {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      animation: morphBlob 7s ease-in-out infinite;
+    }
+
+    .prayer-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .prayer-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      margin-left: 6px;
+      vertical-align: middle;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .prayer-row.is-current .prayer-tag {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .prayer-time {
+      font-size: 1.02rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    /* ==========================================================================
+       8. KAD 1 HADIS 1 HARI (LIQUID EDITORIAL CARD)
+       ========================================================================== */
+    .hadis-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hadis-body {
+      transition: opacity 0.35s ease, transform 0.35s var(--smooth);
+    }
+
+    .hadis-body.is-switching {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+
+    .hadis-theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hadis-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.45rem, 3.8vw, 1.85rem);
+      line-height: 2.05;
+      direction: rtl;
+      text-align: right;
+      color: var(--text-primary);
+      background: var(--glass-bg-strong);
+      padding: 18px 20px;
+      border-radius: 24px;
+      border: 1px solid var(--glass-border);
+      margin-bottom: 16px;
+    }
+
+    .hadis-translation {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      line-height: 1.75;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .hadis-source {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .hadis-lesson {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .hadis-lesson strong {
+      color: var(--text-primary);
+    }
+
+    /* Bar Butang Cecair Hadis */
+    .hadis-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .liquid-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.35s var(--spring), background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .liquid-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 20px -6px var(--accent-glow);
+    }
+
+    .liquid-btn:active {
+      transform: scale(0.95);
+    }
+
+    .liquid-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -6px var(--accent-glow);
+    }
+
+    .liquid-btn.icon-only {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+    }
+
+    /* ==========================================================================
+       9. NOTIFIKASI TOAST CECAIR, MODAL PWA, ZON & POSTER
+       ========================================================================== */
+    .liquid-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px) scale(0.85);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(5, 150, 105, 0.4);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s var(--spring), opacity 0.3s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .liquid-toast.show {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Modal Umum */
+    .liquid-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 19, 23, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .liquid-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .liquid-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 30px;
+      box-shadow: var(--glass-shadow);
+      padding: 24px;
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.4s var(--spring);
+    }
+
+    .liquid-modal-backdrop.open .liquid-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .modal-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .modal-step-card {
+      background: var(--accent-soft);
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-step-card strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    /* Modal Carian Zon JAKIM (59 Zon Seluruh Malaysia) */
+    .zone-search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .zone-search-input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .zone-search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .zone-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .zone-list-scroll {
+      max-height: 52vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .zone-state-header {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      padding: 8px 8px 2px;
+    }
+
+    .zone-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      border: 1.5px solid transparent;
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .zone-item-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .zone-item-btn.is-selected {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+    }
+
+    .zone-item-code {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .zone-item-btn.is-selected .zone-item-code {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .zone-item-areas {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .zone-empty-msg {
+      text-align: center;
+      padding: 24px 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Modal Pratonton Kad Poster Hadis */
+    .poster-preview-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--glass-border);
+      background: #062823;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster-preview-img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 6px 12px 12px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Penapis SVG Gooey untuk Kesan Metaball Cecair di Latar Belakang -->
+  <svg class="svg-filters" aria-hidden="true">
+    <defs>
+      <filter id="gooey-bg">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 24 -9" result="goo" />
+        <feBlend in="SourceGraphic" in2="goo" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Pentas Cecair Bergerak (Liquid Metaballs) -->
+  <div class="liquid-stage" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <!-- Kandungan Utama Aplikasi -->
+  <div class="app-container">
+
+    <!-- 1. BAR ATAS (HEADER) -->
+    <header class="liquid-card top-bar">
+      <div class="brand">
+        <div class="brand-orb" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Waktu Solat MY</h1>
+          <span>Liquid Edition &bull; 1 Hadis 1 Hari</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="zone-select-wrap">
+          <button id="openZoneModalBtn" class="zone-trigger-btn" type="button" aria-label="Cari dan Pilih Zon Waktu Solat Malaysia">
+            <span class="zone-trigger-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="zoneTriggerLabel" class="zone-trigger-text">WLY01 - Kuala Lumpur &amp; Putrajaya</span>
+            </span>
+            <span class="zone-chevron" aria-hidden="true">&#128269;</span>
+          </button>
+        </div>
+
+        <button id="installAppBtn" class="liquid-btn" type="button" title="Pasang sebagai Aplikasi Telefon" aria-label="Pasang Aplikasi" style="padding: 8px 13px; font-size: 0.8rem;">
+          &#128242; Pasang
+        </button>
+
+        <button id="themeToggle" class="gooey-theme-btn" type="button" aria-label="Tukar Mod Gelap atau Cerah" title="Tukar Mod Gelap / Cerah">
+          <span class="theme-thumb" aria-hidden="true"></span>
+          <span class="theme-icon" aria-hidden="true">&#9728;&#65039;</span>
+          <span class="theme-icon" aria-hidden="true">&#127769;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. KAD UTAMA (HERO): JAM MASA NYATA, TARIKH & KIRAAN DETIK -->
+    <section class="liquid-card hero-card" aria-label="Ringkasan Masa dan Solat Seterusnya">
+      <div>
+        <div class="hero-meta">
+          <span class="pill-badge">
+            <span class="status-dot"></span>
+            <span id="zoneBadgeText">WLY01 &bull; Kuala Lumpur &amp; Putrajaya</span>
+          </span>
+          <span id="dataSourceBadge" class="pill-badge gold">Memuatkan...</span>
+        </div>
+
+        <div id="liveClock" class="live-clock">--:--:--</div>
+
+        <div class="date-stack">
+          <div id="masihiDate" class="date-masihi">Memuatkan tarikh...</div>
+          <div id="hijriDate" class="date-hijri">Memuatkan tarikh Hijri...</div>
+        </div>
+      </div>
+
+      <!-- Bekas Kiraan Detik dengan Ombak Cecair -->
+      <div class="countdown-vessel">
+        <div id="liquidWaveFill" class="liquid-wave-fill"></div>
+        <div class="countdown-content">
+          <div class="countdown-label">Waktu Seterusnya</div>
+          <div class="next-prayer-name">
+            <span id="nextPrayerName">---</span>
+            <span id="nextPrayerTime" class="next-prayer-at">--:--</span>
+          </div>
+          <div id="countdownTimer" class="countdown-timer">--j --m --s</div>
+          <div id="progressCaption" class="progress-caption">Mengira baki masa...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SUSUN ATUR UTAMA: JADUAL WAKTU SOLAT & KAD 1 HADIS 1 HARI -->
+    <main class="main-grid">
+
+      <!-- LAJUR KIRI: JADUAL WAKTU SOLAT HARIAN -->
+      <section class="liquid-card" aria-label="Jadual Waktu Solat Hari Ini">
+        <div class="section-head">
+          <h2 class="section-title">
+            <span>&#128332;</span> Jadual Waktu Solat
+          </h2>
+          <span id="imsakPreview" class="section-sub">Imsak: --:--</span>
+        </div>
+
+        <div id="prayerList" class="prayer-list">
+          <!-- Baris waktu solat dijana oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- LAJUR KANAN: KAD 1 HADIS 1 HARI -->
+      <section class="liquid-card hadis-card" aria-label="1 Hadis 1 Hari">
+        <div class="section-head" style="margin-bottom: 4px;">
+          <h2 class="section-title">
+            <span>&#128214;</span> 1 Hadis 1 Hari
+          </h2>
+          <span id="hadisDayBadge" class="section-sub">Hadis Hari Ini</span>
+        </div>
+
+        <div id="hadisBody" class="hadis-body">
+          <div id="hadisTheme" class="hadis-theme-pill">Tema Hadis</div>
+          <div id="hadisArabic" class="hadis-arabic">...</div>
+          <p id="hadisTranslation" class="hadis-translation">...</p>
+          <div id="hadisSource" class="hadis-source">...</div>
+          <div id="hadisLesson" class="hadis-lesson">...</div>
+        </div>
+
+        <div class="hadis-actions">
+          <div class="btn-group">
+            <button id="prevHadisBtn" class="liquid-btn icon-only" type="button" title="Hadis Sebelumnya" aria-label="Hadis Sebelumnya">
+              &#8592;
+            </button>
+            <button id="todayHadisBtn" class="liquid-btn" type="button" title="Kembali ke Hadis Hari Ini">
+              Hari Ini
+            </button>
+            <button id="nextHadisBtn" class="liquid-btn icon-only" type="button" title="Hadis Seterusnya" aria-label="Hadis Seterusnya">
+              &#8594;
+            </button>
+          </div>
+
+          <div class="btn-group">
+            <button id="posterHadisBtn" class="liquid-btn" type="button" title="Jana &amp; Muat Turun Kad Poster Hadis">
+              &#128444;&#65039; Poster
+            </button>
+            <button id="copyHadisBtn" class="liquid-btn" type="button">
+              &#128203; Salin
+            </button>
+            <button id="shareWaBtn" class="liquid-btn primary" type="button">
+              &#128228; WhatsApp
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      Sumber waktu solat rasmi JAKIM melalui api.waktusolat.app &bull; Simpanan luar talian (Cache Bulanan) aktif.
+    </footer>
+  </div>
+
+  <!-- Modal Panduan Pemasangan Aplikasi (PWA) -->
+  <div id="installModal" class="liquid-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="liquid-modal">
+      <div class="modal-header">
+        <h3 id="installModalTitle">&#128242; Pasang di Skrin Utama Telefon</h3>
+        <button id="closeInstallModal" class="liquid-btn icon-only" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-secondary);">
+        Simpan aplikasi ini ke skrin utama telefon anda supaya ia boleh dibuka dalam mod skrin penuh seperti aplikasi sebenar:
+      </p>
+      <div class="modal-steps">
+        <div class="modal-step-card">
+          <strong>Pengguna Android (Chrome):</strong>
+          Tekan ikon <b>3 titik (&#8942;)</b> di penjuru atas kanan pelayar, kemudian pilih <b>"Add to Home screen"</b> atau <b>"Install app"</b>.
+        </div>
+        <div class="modal-step-card">
+          <strong>Pengguna iPhone (Safari):</strong>
+          Tekan ikon <b>Kongsi (Share)</b> di bahagian bawah skrin, skrol ke bawah dan pilih <b>"Add to Home Screen"</b>.
+        </div>
+      </div>
+      <button id="confirmCloseModal" class="liquid-btn primary" type="button" style="width: 100%;">
+        Faham, Terima Kasih
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Carian 59 Zon JAKIM Seluruh Malaysia -->
+  <div id="zoneModal" class="liquid-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="zoneModalTitle">
+    <div class="liquid-modal" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 id="zoneModalTitle">&#128205; Pilih Zon Solat Malaysia</h3>
+        <button id="closeZoneModal" class="liquid-btn icon-only" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="zone-search-box">
+        <span class="zone-search-icon" aria-hidden="true">&#128269;</span>
+        <input id="zoneSearchInput" class="zone-search-input" type="search" placeholder="Cari daerah / bandar (cth: Bangi, Taiping, Kluang)..." autocomplete="off" />
+      </div>
+      <div id="zoneListContainer" class="zone-list-scroll">
+        <!-- Senarai 59 zon dijana oleh JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pratonton & Muat Turun Kad Poster Hadis -->
+  <div id="posterModal" class="liquid-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="liquid-modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="posterModalTitle">&#128444;&#65039; Kad Poster Hadis</h3>
+        <button id="closePosterModal" class="liquid-btn icon-only" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <img id="posterPreviewImg" class="poster-preview-img" alt="Pratonton Kad Poster Hadis Hari Ini" />
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="downloadPosterBtn" class="liquid-btn primary" type="button" style="flex: 1;">
+          &#11015;&#65039; Muat Turun Gambar (PNG)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast Cecair -->
+  <div id="liquidToast" class="liquid-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. SENARAI LENGKAP 59 ZON RASMI JAKIM SELURUH MALAYSIA
+       ========================================================================== */
+    const ZON_MALAYSIA = [
+      // Wilayah Persekutuan
+      { code: 'WLY01', state: 'Wilayah Persekutuan', areas: 'Kuala Lumpur, Putrajaya', keywords: 'kl putrajaya cyberjaya cheras kepong setapak' },
+      { code: 'WLY02', state: 'Wilayah Persekutuan', areas: 'Labuan', keywords: 'labuan' },
+      // Selangor
+      { code: 'SGR01', state: 'Selangor', areas: 'Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, Shah Alam', keywords: 'bangi kajang puchong subang jaya petaling jaya ampang rawang selayang serdang sri kembangan semenyih' },
+      { code: 'SGR02', state: 'Selangor', areas: 'Kuala Selangor, Sabak Bernam', keywords: 'sekinchan tanjong karang sungai besar ijok' },
+      { code: 'SGR03', state: 'Selangor', areas: 'Klang, Kuala Langat', keywords: 'banting telok panglima garang jenjarom port klang pelabuhan klang morib' },
+      // Johor
+      { code: 'JHR01', state: 'Johor', areas: 'Pulau Aur dan Pulau Pemanggil', keywords: 'pulau aur pemanggil' },
+      { code: 'JHR02', state: 'Johor', areas: 'Johor Bahru, Kota Tinggi, Mersing, Kulai', keywords: 'jb pasir gudang skudai senai iskandar puteri pengerang desaru' },
+      { code: 'JHR03', state: 'Johor', areas: 'Kluang, Pontian', keywords: 'simpang renggam benut pekan nanas kukup' },
+      { code: 'JHR04', state: 'Johor', areas: 'Batu Pahat, Muar, Segamat, Gemas Johor, Tangkak', keywords: 'yong peng parit raja pagoh labis bukit gambir' },
+      // Kedah
+      { code: 'KDH01', state: 'Kedah', areas: 'Kota Setar, Kubang Pasu, Pokok Sena', keywords: 'alor setar jitra changlun kuala kedah anak bukit' },
+      { code: 'KDH02', state: 'Kedah', areas: 'Kuala Muda, Yan, Pendang', keywords: 'sungai petani gurun merbok bedong' },
+      { code: 'KDH03', state: 'Kedah', areas: 'Padang Terap, Sik', keywords: 'kuala nerang jeniang' },
+      { code: 'KDH04', state: 'Kedah', areas: 'Baling', keywords: 'kuala ketil kupang' },
+      { code: 'KDH05', state: 'Kedah', areas: 'Bandar Baharu, Kulim', keywords: 'lunas padang serai serdang' },
+      { code: 'KDH06', state: 'Kedah', areas: 'Langkawi', keywords: 'kuah cenang' },
+      { code: 'KDH07', state: 'Kedah', areas: 'Puncak Gunung Jerai', keywords: 'gunung jerai' },
+      // Kelantan
+      { code: 'KTN01', state: 'Kelantan', areas: 'Bachok, Kota Bharu, Machang, Pasir Mas, Pasir Puteh, Tanah Merah, Tumpat, Kuala Krai, Mukim Chiku', keywords: 'kb kubang kerian pengkalan chepa wakaf bharu rantau panjang ketereh' },
+      { code: 'KTN02', state: 'Kelantan', areas: 'Gua Musang, Jeli, Jajahan Kecil Lojing', keywords: 'dabong lojing' },
+      // Melaka
+      { code: 'MLK01', state: 'Melaka', areas: 'Seluruh Negeri Melaka', keywords: 'bandar melaka ayer keroh alor gajah jasin masjid tanah merlimau' },
+      // Negeri Sembilan
+      { code: 'NSN01', state: 'Negeri Sembilan', areas: 'Tampin, Jempol', keywords: 'bahau gemas gemencheh' },
+      { code: 'NSN02', state: 'Negeri Sembilan', areas: 'Jelebu, Kuala Pilah, Rembau', keywords: 'kuala klawang juasseh pedas' },
+      { code: 'NSN03', state: 'Negeri Sembilan', areas: 'Port Dickson, Seremban', keywords: 'nilai senawang sendayan lukut mantin teluk kemang' },
+      // Pahang
+      { code: 'PHG01', state: 'Pahang', areas: 'Pulau Tioman', keywords: 'tioman' },
+      { code: 'PHG02', state: 'Pahang', areas: 'Kuantan, Pekan, Rompin, Muadzam Shah', keywords: 'inderapura gambang gebeng cherating nenasi' },
+      { code: 'PHG03', state: 'Pahang', areas: 'Jerantut, Temerloh, Maran, Bera, Chenor, Jengka', keywords: 'mentakab triyang kuala krau lanchang' },
+      { code: 'PHG04', state: 'Pahang', areas: 'Bentong, Lipis, Raub', keywords: 'kuala lipis karak mempaga' },
+      { code: 'PHG05', state: 'Pahang', areas: 'Genting Sempah, Janda Baik, Bukit Tinggi', keywords: 'janda baik bukit tinggi' },
+      { code: 'PHG06', state: 'Pahang', areas: 'Cameron Highlands, Genting Highlands, Bukit Fraser', keywords: 'tanah rata brinchang ringlet fraser' },
+      // Perlis
+      { code: 'PLS01', state: 'Perlis', areas: 'Kangar, Padang Besar, Arau (Seluruh Perlis)', keywords: 'kuala perlis pauh beseri' },
+      // Pulau Pinang
+      { code: 'PNG01', state: 'Pulau Pinang', areas: 'Seluruh Negeri Pulau Pinang', keywords: 'georgetown butterworth bukit mertajam bayan lepas seberang perai kepala batas nibong tebal balik pulau' },
+      // Perak
+      { code: 'PRK01', state: 'Perak', areas: 'Tapah, Slim River, Tanjung Malim', keywords: 'bidor sungkai behrang proton city' },
+      { code: 'PRK02', state: 'Perak', areas: 'Kuala Kangsar, Sg. Siput, Ipoh, Batu Gajah, Kampar', keywords: 'tambun meru gopeng chemor klebang' },
+      { code: 'PRK03', state: 'Perak', areas: 'Lenggong, Pengkalan Hulu, Grik', keywords: 'gerik kroh' },
+      { code: 'PRK04', state: 'Perak', areas: 'Temengor, Belum', keywords: 'royal belum banding' },
+      { code: 'PRK05', state: 'Perak', areas: 'Kg Gajah, Teluk Intan, Bagan Datuk, Seri Iskandar, Beruas, Parit, Lumut, Sitiawan, Pulau Pangkor', keywords: 'manjung bota hutan melintang' },
+      { code: 'PRK06', state: 'Perak', areas: 'Selama, Taiping, Bagan Serai, Parit Buntar', keywords: 'kamunting kuala kurau simanggang simpang' },
+      { code: 'PRK07', state: 'Perak', areas: 'Bukit Larut', keywords: 'maxwell hill' },
+      // Terengganu
+      { code: 'TRG01', state: 'Terengganu', areas: 'Kuala Terengganu, Marang, Kuala Nerus', keywords: 'gong badak batu buruk chendering rusila' },
+      { code: 'TRG02', state: 'Terengganu', areas: 'Besut, Setiu', keywords: 'jerteh kampung raja permaisuri kuala besut' },
+      { code: 'TRG03', state: 'Terengganu', areas: 'Hulu Terengganu', keywords: 'kuala berang ajil kenyir' },
+      { code: 'TRG04', state: 'Terengganu', areas: 'Dungun, Kemaman', keywords: 'chukai kerteh paka kijal' },
+      // Sabah
+      { code: 'SBH01', state: 'Sabah', areas: 'Bahagian Sandakan (Timur), Bukit Garam, Semawang, Temanggong, Tambisan, Bandar Sandakan, Sukau', keywords: 'sandakan kinabatangan' },
+      { code: 'SBH02', state: 'Sabah', areas: 'Beluran, Telupid, Pinangah, Terusan, Kuamut, Bahagian Sandakan (Barat)', keywords: 'beluran telupid tongod' },
+      { code: 'SBH03', state: 'Sabah', areas: 'Lahad Datu, Silabukan, Kunak, Sahabat, Semporna, Tungku, Bahagian Tawau (Timur)', keywords: 'lahad datu semporna kunak' },
+      { code: 'SBH04', state: 'Sabah', areas: 'Bandar Tawau, Balong, Merotai, Kalabakan, Bahagian Tawau (Barat)', keywords: 'tawau kalabakan' },
+      { code: 'SBH05', state: 'Sabah', areas: 'Kudat, Kota Marudu, Pitas, Pulau Banggi, Bahagian Kudat', keywords: 'kudat kota marudu pitas' },
+      { code: 'SBH06', state: 'Sabah', areas: 'Gunung Kinabalu', keywords: 'kundasang gunung kinabalu' },
+      { code: 'SBH07', state: 'Sabah', areas: 'Kota Kinabalu, Ranau, Kota Belud, Tuaran, Penampang, Papar, Putatan, Bahagian Pantai Barat', keywords: 'kk inanam sepanggar likas donggongon' },
+      { code: 'SBH08', state: 'Sabah', areas: 'Pensiangan, Keningau, Tambunan, Nabawan, Bahagian Pendalaman (Atas)', keywords: 'keningau tambunan nabawan' },
+      { code: 'SBH09', state: 'Sabah', areas: 'Beaufort, Kuala Penyu, Sipitang, Tenom, Long Pa Sia, Membakut, Weston, Bahagian Pendalaman (Bawah)', keywords: 'beaufort sipitang tenom membakut' },
+      // Sarawak
+      { code: 'SWK01', state: 'Sarawak', areas: 'Limbang, Lawas, Sundar, Trusan', keywords: 'limbang lawas' },
+      { code: 'SWK02', state: 'Sarawak', areas: 'Miri, Niah, Bekenu, Sibuti, Marudi', keywords: 'miri baram lutong' },
+      { code: 'SWK03', state: 'Sarawak', areas: 'Pandan, Belaga, Suai, Tatau, Sebauh, Bintulu', keywords: 'bintulu kidurong' },
+      { code: 'SWK04', state: 'Sarawak', areas: 'Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit', keywords: 'sibu mukah kapit' },
+      { code: 'SWK05', state: 'Sarawak', areas: 'Sarikei, Matu, Julau, Rajang, Daro, Bintangor, Belawai', keywords: 'sarikei bintangor' },
+      { code: 'SWK06', state: 'Sarawak', areas: 'Lubok Antu, Sri Aman, Roban, Debak, Kabong, Lingga, Engkelili, Betong, Spaoh, Pusa, Saratok', keywords: 'sri aman betong saratok' },
+      { code: 'SWK07', state: 'Sarawak', areas: 'Serian, Simunjan, Samarahan, Sebuyau, Meludam', keywords: 'kota samarahan serian asajaya' },
+      { code: 'SWK08', state: 'Sarawak', areas: 'Kuching, Bau, Lundu, Sematan', keywords: 'kuching petra jaya santubong padawan' },
+      { code: 'SWK09', state: 'Sarawak', areas: 'Zon Khas (Kampung Patarikan)', keywords: 'patarikan' }
+    ];
+
+    /* ==========================================================================
+       2. KOLEKSI 1 HADIS 1 HARI (SAHIH & BERKAITAN SOLAT SERTA AMALAN HARIAN)
+       ========================================================================== */
+    const KOLEKSI_HADIS = [
+      {
+        tajuk: 'Amalan Paling Dicintai Allah',
+        arab: 'أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ الصَّلاَةُ عَلَى وَقْتِهَا',
+        terjemahan: '“Amalan yang paling dicintai oleh Allah adalah solat tepat pada waktunya.”',
+        sumber: 'Riwayat al-Bukhari (527) & Muslim (85)',
+        pengajaran: 'Segera menyahut seruan azan dan menunaikan solat di awal waktu adalah tanda cinta kita kepada Allah SWT.'
+      },
+      {
+        tajuk: 'Kelebihan Solat Berjemaah',
+        arab: 'صَلاَةُ الجَمَاعَةِ تَفْضُلُ صَلاَةَ الفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً',
+        terjemahan: '“Solat berjemaah lebih utama daripada solat bersendirian dengan dua puluh tujuh darjat.”',
+        sumber: 'Riwayat al-Bukhari (645) & Muslim (650)',
+        pengajaran: 'Usahakan sekurang-kurangnya satu atau dua waktu solat hari ini secara berjemaah di masjid, surau, atau bersama keluarga.'
+      },
+      {
+        tajuk: 'Solat Sebagai Penghapus Dosa',
+        arab: 'الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، كَفَّارَةٌ لِمَا بَيْنَهُنَّ، مَا لَمْ تُغْشَ الْكَبَائِرُ',
+        terjemahan: '“Solat lima waktu dan solat Jumaat hingga ke Jumaat berikutnya merupakan penghapus dosa di antara keduanya, selama tidak dilakukan dosa-dosa besar.”',
+        sumber: 'Riwayat Muslim (233)',
+        pengajaran: 'Setiap kali kita berdiri untuk solat, ia adalah peluang menyucikan hati daripada kesilapan seharian.'
+      },
+      {
+        tajuk: 'Ketenangan Jiwa Dalam Solat',
+        arab: 'يَا بِلَالُ أَقِمِ الصَّلَاةَ، أَرِحْنَا بِهَا',
+        terjemahan: '“Wahai Bilal, iqamahkanlah solat, rehatkanlah kami dengannya.”',
+        sumber: 'Riwayat Abu Dawud (4985) — Sahih',
+        pengajaran: 'Jadikan solat sebagai tempat berehat daripada tekanan dunia, bukan sekadar rutin yang dilakukan tergesa-gesa.'
+      },
+      {
+        tajuk: 'Solat Sunat Fajar Lebih Baik Dari Dunia',
+        arab: 'رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا',
+        terjemahan: '“Dua rakaat solat sunat fajar (sebelum Subuh) lebih baik daripada dunia dan segala isinya.”',
+        sumber: 'Riwayat Muslim (725)',
+        pengajaran: 'Jangan lepaskan peluang menunaikan dua rakaat ringkas sebelum solat Subuh setiap pagi.'
+      },
+      {
+        tajuk: 'Waktu Mustajab Ketika Sujud',
+        arab: 'أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ',
+        terjemahan: '“Keadaan paling dekat seorang hamba dengan Tuhannya adalah ketika dia sedang sujud, maka perbanyakkanlah berdoa.”',
+        sumber: 'Riwayat Muslim (482)',
+        pengajaran: 'Panjangkan sedikit sujud terakhir hari ini dan luahkan segala hajat serta syukur kepada Allah.'
+      },
+      {
+        tajuk: 'Cahaya Di Hari Kiamat',
+        arab: 'بَشِّرِ الْمَشَّائِينَ فِي الظُّلَمِ إِلَى الْمَسَاجِدِ بِالنُّورِ التَّامِّ يَوْمَ الْقِيَامَةِ',
+        terjemahan: '“Berilah khabar gembira kepada orang-orang yang berjalan di dalam kegelapan menuju ke masjid dengan cahaya yang sempurna pada hari kiamat.”',
+        sumber: 'Riwayat Abu Dawud (561) & al-Tirmizi (223) — Sahih',
+        pengajaran: 'Setiap langkah menuju solat Subuh dan Isyak berjemaah bakal menjadi cahaya penyuluh di akhirat kelak.'
+      },
+      {
+        tajuk: 'Doa Antara Azan Dan Iqamah',
+        arab: 'الدُّعَاءُ لَا يُرَدُّ بَيْنَ الْأَذَانِ وَالْإِقَامَةِ',
+        terjemahan: '“Doa yang dipanjatkan antara azan dan iqamah tidak akan ditolak.”',
+        sumber: 'Riwayat Abu Dawud (521) & al-Tirmizi (212) — Sahih',
+        pengajaran: 'Manfaatkan ruang masa beberapa minit selepas azan untuk berdoa sebelum mula solat.'
+      },
+      {
+        tajuk: 'Kelebihan Menjaga Wuduk',
+        arab: 'مَنْ تَوَضَّأَ فَأَحْسَنَ الْوُضُوءَ، خَرَجَتْ خَطَايَاهُ مِنْ جَسَدِهِ',
+        terjemahan: '“Sesiapa yang berwuduk lalu menyempurnakan wuduknya dengan baik, nescaya keluarlah dosa-dosanya daripada tubuhnya.”',
+        sumber: 'Riwayat Muslim (245)',
+        pengajaran: 'Ambil wuduk dengan tenang dan sempurna, rasai air yang mengalir sebagai penyucian zahir dan batin.'
+      },
+      {
+        tajuk: 'Amalan Pertama Yang Dihisab',
+        arab: 'إِنَّ أَوَّلَ مَا يُحَاسَبُ بِهِ الْعَبْدُ يَوْمَ الْقِيَامَةِ مِنْ عَمَلِهِ صَلَاتُهُ',
+        terjemahan: '“Sesungguhnya amalan pertama yang akan dihisab daripada seorang hamba pada hari kiamat adalah solatnya.”',
+        sumber: 'Riwayat al-Tirmizi (413) — Sahih',
+        pengajaran: 'Apabila kita menjaga kualiti solat kita, insya-Allah urusan hidup dan amalan lain juga akan menjadi lebih baik.'
+      },
+      {
+        tajuk: 'Zikir Selepas Solat',
+        arab: 'مَنْ سَبَّحَ اللَّهَ فِي دُبُرِ كُلِّ صَلَاةٍ ثَلَاثًا وَثَلَاثِينَ، وَحَمِدَ اللَّهَ ثَلَاثًا وَثَلَاثِينَ، وَكَبَّرَ اللَّهَ ثَلَاثًا وَثَلَاثِينَ... غُفِرَتْ خَطَايَاهُ',
+        terjemahan: '“Sesiapa yang bertasbih 33 kali, bertahmid 33 kali, dan bertakbir 33 kali setiap kali selepas solat, lalu melengkapkan seratus dengan tahlil, diampunkan dosa-dosanya.”',
+        sumber: 'Riwayat Muslim (597)',
+        pengajaran: 'Luangkan 2 minit selepas memberi salam untuk berzikir sebelum terus bangun meninggalkan sejadah.'
+      },
+      {
+        tajuk: 'Kelebihan Solat Dhuha',
+        arab: 'يُصْبِحُ عَلَى كُلِّ سُلَامَى مِنْ أَحَدِكُمْ صَدَقَةٌ... وَيُجْزِئُ مِنْ ذَلِكَ رَكْعَتَانِ يَرْكَعُهُمَا مِنَ الضُّحَى',
+        terjemahan: '“Setiap sendi tubuh kalian wajib bersedekah pada setiap pagi... dan memadai sebagai ganti semua itu adalah dua rakaat solat Dhuha.”',
+        sumber: 'Riwayat Muslim (720)',
+        pengajaran: 'Dua rakaat Dhuha pada waktu pagi adalah tanda syukur atas nikmat kesihatan tubuh badan kita.'
+      },
+      {
+        tajuk: 'Istiqamah Walaupun Sedikit',
+        arab: 'أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ',
+        terjemahan: '“Amalan yang paling dicintai oleh Allah adalah amalan yang berterusan (istiqamah) walaupun sedikit.”',
+        sumber: 'Riwayat al-Bukhari (6464) & Muslim (783)',
+        pengajaran: 'Mulakan tabiat ibadah kecil yang mampu kita lakukan setiap hari secara konsisten.'
+      },
+      {
+        tajuk: 'Senyuman Itu Sedekah',
+        arab: 'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',
+        terjemahan: '“Senyumanmu di hadapan saudaramu adalah sedekah bagimu.”',
+        sumber: 'Riwayat al-Tirmizi (1956) — Sahih',
+        pengajaran: 'Selepas menjaga hubungan dengan Allah melalui solat, hiasi hubungan sesama manusia dengan senyuman ikhlas.'
+      },
+      {
+        tajuk: 'Kelebihan Membaca Ayat Kursi Selepas Solat',
+        arab: 'مَنْ قَرَأَ آيَةَ الْكُرْسِيِّ دُبُرَ كُلِّ صَلَاةٍ مَكْتُوبَةٍ لَمْ يَمْنَعْهُ مِنْ دُخُولِ الْجَنَّةِ إِلَّا أَنْ يَمُوتَ',
+        terjemahan: '“Sesiapa yang membaca Ayat al-Kursi setiap kali selesai solat fardu, tidak ada yang menghalangnya daripada masuk syurga melainkan kematian.”',
+        sumber: 'Riwayat al-Nasa’i dalam al-Sunan al-Kubra (9928) — Sahih',
+        pengajaran: 'Amalkan membaca Ayat al-Kursi selepas setiap solat lima waktu sebagai pelindung dan bekalan akhirat.'
+      }
+    ];
+
+    /* ==========================================================================
+       3. PEMBANTU STORAN SELAMAT, KONFIGURASI & KEADAAN APLIKASI (STATE)
+       ========================================================================== */
+    function safeGetStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        /* Abaikan dalam persekitaran tanpa storan */
+      }
+    }
+
+    const PRAYER_META = [
+      { key: 'fajr',    label: 'Subuh',   icon: '&#127749;' },
+      { key: 'syuruk',  label: 'Syuruk',  icon: '&#127748;' },
+      { key: 'dhuhr',   label: 'Zohor',   icon: '&#9728;&#65039;' },
+      { key: 'asr',     label: 'Asar',    icon: '&#127780;&#65039;' },
+      { key: 'maghrib', label: 'Maghrib', icon: '&#127751;' },
+      { key: 'isha',    label: 'Isyak',   icon: '&#127769;' }
+    ];
+
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    let state = {
+      zone: safeGetStorage('ws_zone', 'WLY01'),
+      theme: safeGetStorage('ws_theme', prefersDark ? 'dark' : 'light'),
+      todayTimes: null,
+      hijriText: '',
+      sourceLabel: 'JAKIM',
+      hadisIndex: 0,
+      todayHadisIndex: 0
+    };
+
+    // Rujukan Elemen DOM
+    const el = {
+      openZoneModalBtn: document.getElementById('openZoneModalBtn'),
+      zoneTriggerLabel: document.getElementById('zoneTriggerLabel'),
+      zoneModal: document.getElementById('zoneModal'),
+      closeZoneModal: document.getElementById('closeZoneModal'),
+      zoneSearchInput: document.getElementById('zoneSearchInput'),
+      zoneListContainer: document.getElementById('zoneListContainer'),
+      zoneBadgeText: document.getElementById('zoneBadgeText'),
+      dataSourceBadge: document.getElementById('dataSourceBadge'),
+      themeToggle: document.getElementById('themeToggle'),
+      liveClock: document.getElementById('liveClock'),
+      masihiDate: document.getElementById('masihiDate'),
+      hijriDate: document.getElementById('hijriDate'),
+      nextPrayerName: document.getElementById('nextPrayerName'),
+      nextPrayerTime: document.getElementById('nextPrayerTime'),
+      countdownTimer: document.getElementById('countdownTimer'),
+      progressCaption: document.getElementById('progressCaption'),
+      liquidWaveFill: document.getElementById('liquidWaveFill'),
+      imsakPreview: document.getElementById('imsakPreview'),
+      prayerList: document.getElementById('prayerList'),
+      hadisDayBadge: document.getElementById('hadisDayBadge'),
+      hadisBody: document.getElementById('hadisBody'),
+      hadisTheme: document.getElementById('hadisTheme'),
+      hadisArabic: document.getElementById('hadisArabic'),
+      hadisTranslation: document.getElementById('hadisTranslation'),
+      hadisSource: document.getElementById('hadisSource'),
+      hadisLesson: document.getElementById('hadisLesson'),
+      prevHadisBtn: document.getElementById('prevHadisBtn'),
+      todayHadisBtn: document.getElementById('todayHadisBtn'),
+      nextHadisBtn: document.getElementById('nextHadisBtn'),
+      posterHadisBtn: document.getElementById('posterHadisBtn'),
+      posterModal: document.getElementById('posterModal'),
+      closePosterModal: document.getElementById('closePosterModal'),
+      posterPreviewImg: document.getElementById('posterPreviewImg'),
+      downloadPosterBtn: document.getElementById('downloadPosterBtn'),
+      copyHadisBtn: document.getElementById('copyHadisBtn'),
+      shareWaBtn: document.getElementById('shareWaBtn'),
+      liquidToast: document.getElementById('liquidToast'),
+      metaThemeColor: document.getElementById('metaThemeColor'),
+      installAppBtn: document.getElementById('installAppBtn'),
+      installModal: document.getElementById('installModal'),
+      closeInstallModal: document.getElementById('closeInstallModal'),
+      confirmCloseModal: document.getElementById('confirmCloseModal')
+    };
+
+    let deferredInstallPrompt = null;
+    let toastTimeout = null;
+    let lastGeneratedPosterDataUrl = '';
+
+    /* ==========================================================================
+       4. FUNGSI UTILITI (TOAST, FORMAT MASA & TARIKH)
+       ========================================================================== */
+    function showToast(message) {
+      if (!el.liquidToast) return;
+      el.liquidToast.textContent = message;
+      el.liquidToast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.liquidToast.classList.remove('show');
+      }, 2600);
+    }
+
+    function formatTime12h(timestampMs) {
+      if (!timestampMs) return '--:--';
+      const d = new Date(timestampMs);
+      const hours = d.getHours();
+      const minutes = String(d.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PTG' : 'PG';
+      if (hours >= 19) {
+        const h12 = hours % 12 || 12;
+        return `${h12}:${minutes} MLM`;
+      }
+      if (hours === 0) return `12:${minutes} PG`;
+      const h12 = hours % 12 || 12;
+      return `${h12}:${minutes} ${ampm}`;
+    }
+
+    function getDayOfYear(date) {
+      const start = new Date(date.getFullYear(), 0, 0);
+      const diff = date - start;
+      const oneDay = 1000 * 60 * 60 * 24;
+      return Math.floor(diff / oneDay);
+    }
+
+    function updateDatesDisplay(now) {
+      try {
+        const masihiFmt = new Intl.DateTimeFormat('ms-MY', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        el.masihiDate.textContent = masihiFmt.format(now);
+      } catch (e) {
+        el.masihiDate.textContent = now.toDateString();
+      }
+
+      if (state.hijriText) {
+        el.hijriDate.textContent = state.hijriText;
+      } else {
+        try {
+          const hijriFmt = new Intl.DateTimeFormat('ms-MY-u-ca-islamic', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          });
+          el.hijriDate.textContent = hijriFmt.format(now);
+        } catch (e) {
+          el.hijriDate.textContent = 'Kalendar Hijri';
+        }
+      }
+    }
+
+    /* ==========================================================================
+       5. PENGURUSAN TEMA (MOD GELAP / CERAH), PWA & PEMILIH ZON
+       ========================================================================== */
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      safeSetStorage('ws_theme', theme);
+      if (el.metaThemeColor) {
+        el.metaThemeColor.setAttribute('content', theme === 'dark' ? '#061317' : '#eaf6f3');
+      }
+    }
+
+    function initPwaSupport() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs><rect width="512" height="512" rx="136" fill="url(#g)"/><path d="M344 294A120 120 0 1 1 214 136a94 94 0 0 0 130 158z" fill="#ffffff"/></svg>`;
+        const iconBlobUrl = URL.createObjectURL(new Blob([iconSvg], { type: 'image/svg+xml' }));
+
+        const manifestData = {
+          name: 'Waktu Solat Malaysia & 1 Hadis 1 Hari',
+          short_name: 'Waktu Solat MY',
+          description: 'Waktu solat JAKIM Malaysia bersama 1 Hadis 1 Hari.',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#eaf6f3',
+          theme_color: '#059669',
+          icons: [
+            { src: iconBlobUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconBlobUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlobUrl = URL.createObjectURL(new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' }));
+        const manifestLink = document.getElementById('pwaManifestLink');
+        if (manifestLink) manifestLink.setAttribute('href', manifestBlobUrl);
+      } catch (e) {
+        /* Abaikan sekiranya persekitaran menyekat Blob */
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (isStandalone && el.installAppBtn) {
+        el.installAppBtn.style.display = 'none';
+      }
+    }
+
+    function renderZoneList(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = ZON_MALAYSIA.filter(z => {
+        if (!q) return true;
+        return (
+          z.code.toLowerCase().includes(q) ||
+          z.state.toLowerCase().includes(q) ||
+          z.areas.toLowerCase().includes(q) ||
+          (z.keywords && z.keywords.toLowerCase().includes(q))
+        );
+      });
+
+      el.zoneListContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.className = 'zone-empty-msg';
+        emptyDiv.textContent = `Tiada zon ditemui untuk "${query}". Cuba nama daerah atau negeri lain.`;
+        el.zoneListContainer.appendChild(emptyDiv);
+        return;
+      }
+
+      let currentState = '';
+      filtered.forEach(z => {
+        if (z.state !== currentState) {
+          currentState = z.state;
+          const header = document.createElement('div');
+          header.className = 'zone-state-header';
+          header.textContent = currentState;
+          el.zoneListContainer.appendChild(header);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'zone-item-btn' + (z.code === state.zone ? ' is-selected' : '');
+        btn.innerHTML = `
+          <span class="zone-item-code">${z.code}</span>
+          <span class="zone-item-areas">${z.areas}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.zone = z.code;
+          safeSetStorage('ws_zone', state.zone);
+          updateZoneBadge();
+          loadPrayerTimes(state.zone);
+          el.zoneModal.classList.remove('open');
+          showToast(`Zon ditukar ke ${z.code}`);
+        });
+        el.zoneListContainer.appendChild(btn);
+      });
+    }
+
+    function updateZoneBadge() {
+      const found = ZON_MALAYSIA.find(z => z.code === state.zone);
+      if (found) {
+        el.zoneBadgeText.textContent = `${found.code} • ${found.areas}`;
+        el.zoneTriggerLabel.textContent = `${found.code} - ${found.areas}`;
+      } else {
+        el.zoneBadgeText.textContent = state.zone;
+        el.zoneTriggerLabel.textContent = state.zone;
+      }
+    }
+
+    /* ==========================================================================
+       6. DATA WAKTU SOLAT (API WAKTUSOLAT.APP + CACHE BULANAN + FALLBACK)
+       ========================================================================== */
+    function buildFallbackTimes(date) {
+      const mk = (h, m) => new Date(date.getFullYear(), date.getMonth(), date.getDate(), h, m, 0).getTime();
+      return {
+        imsak:   mk(5, 50),
+        fajr:    mk(6, 0),
+        syuruk:  mk(7, 12),
+        dhuhr:   mk(13, 12),
+        asr:     mk(16, 33),
+        maghrib: mk(19, 8),
+        isha:    mk(20, 21)
+      };
+    }
+
+    function parseApiDay(dayObj) {
+      const fajrMs = dayObj.fajr * 1000;
+      return {
+        imsak:   fajrMs - (10 * 60 * 1000),
+        fajr:    fajrMs,
+        syuruk:  dayObj.syuruk * 1000,
+        dhuhr:   dayObj.dhuhr * 1000,
+        asr:     dayObj.asr * 1000,
+        maghrib: dayObj.maghrib * 1000,
+        isha:    dayObj.isha * 1000,
+        hijri:   dayObj.hijri || ''
+      };
+    }
+
+    async function loadPrayerTimes(zoneCode) {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const cacheKey = `waktusolat_v2_${zoneCode}_${year}_${month}`;
+
+      el.dataSourceBadge.textContent = 'Menyemak JAKIM...';
+      el.prayerList.classList.add('loading-pulse');
+
+      let monthlyData = null;
+      let fromCache = false;
+
+      const cachedRaw = safeGetStorage(cacheKey, null);
+      if (cachedRaw) {
+        try {
+          monthlyData = JSON.parse(cachedRaw);
+          fromCache = true;
+        } catch (e) {
+          monthlyData = null;
+        }
+      }
+
+      if (!monthlyData) {
+        try {
+          const response = await fetch(`https://api.waktusolat.app/v2/solat/${zoneCode}?year=${year}&month=${month}`);
+          if (!response.ok) throw new Error('Ralat rangkaian API');
+          const json = await response.json();
+          if (json && Array.isArray(json.prayers)) {
+            monthlyData = json.prayers;
+            safeSetStorage(cacheKey, JSON.stringify(monthlyData));
+          }
+        } catch (err) {
+          console.warn('Tidak dapat menghubungi API waktu solat, menggunakan anggaran luar talian:', err);
+        }
+      }
+
+      el.prayerList.classList.remove('loading-pulse');
+
+      if (monthlyData && monthlyData.length > 0) {
+        const todayEntry = monthlyData.find(item => Number(item.day) === day) || monthlyData[day - 1] || monthlyData[0];
+        const parsed = parseApiDay(todayEntry);
+        state.todayTimes = parsed;
+        if (parsed.hijri) {
+          state.hijriText = formatHijriFromApi(parsed.hijri);
+        }
+        el.dataSourceBadge.textContent = fromCache ? 'JAKIM (Cache)' : 'JAKIM Langsung';
+      } else {
+        state.todayTimes = buildFallbackTimes(now);
+        state.hijriText = '';
+        el.dataSourceBadge.textContent = 'Mod Luar Talian';
+      }
+
+      updateDatesDisplay(now);
+      renderPrayerList();
+      tickClockAndCountdown();
+    }
+
+    function formatHijriFromApi(hijriStr) {
+      const bulanHijri = [
+        'Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir',
+        'Jamadilawal', 'Jamadilakhir', 'Rejab', 'Syaaban',
+        'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijjah'
+      ];
+      const parts = String(hijriStr).split('-');
+      if (parts.length === 3) {
+        const y = parts[0];
+        const mIdx = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        if (bulanHijri[mIdx]) {
+          return `${d} ${bulanHijri[mIdx]} ${y}H`;
+        }
+      }
+      return hijriStr;
+    }
+
+    /* ==========================================================================
+       7. PAPARAN JADUAL WAKTU SOLAT & KIRAAN DETIK MASA NYATA
+       ========================================================================== */
+    function getPrayerStatus(nowMs) {
+      if (!state.todayTimes) return { currentKey: null, nextKey: 'fajr', nextLabel: 'Subuh', nextMs: null, prevMs: null };
+
+      const ordered = PRAYER_META.map(p => ({
+        ...p,
+        ms: state.todayTimes[p.key]
+      }));
+
+      let currentKey = null;
+      let nextObj = null;
+      let prevMs = null;
+
+      for (let i = 0; i < ordered.length; i++) {
+        if (nowMs < ordered[i].ms) {
+          nextObj = ordered[i];
+          if (i > 0) {
+            currentKey = ordered[i - 1].key;
+            prevMs = ordered[i - 1].ms;
+          } else {
+            currentKey = 'isha';
+            prevMs = ordered[ordered.length - 1].ms - (24 * 60 * 60 * 1000);
+          }
+          break;
+        }
+      }
+
+      if (!nextObj) {
+        currentKey = 'isha';
+        prevMs = ordered[ordered.length - 1].ms;
+        nextObj = {
+          ...ordered[0],
+          ms: ordered[0].ms + (24 * 60 * 60 * 1000)
+        };
+      }
+
+      return {
+        currentKey,
+        nextKey: nextObj.key,
+        nextLabel: nextObj.label,
+        nextMs: nextObj.ms,
+        prevMs
+      };
+    }
+
+    function renderPrayerList() {
+      if (!state.todayTimes) return;
+      const nowMs = Date.now();
+      const status = getPrayerStatus(nowMs);
+
+      el.imsakPreview.textContent = `Imsak: ${formatTime12h(state.todayTimes.imsak)}`;
+      el.prayerList.innerHTML = '';
+
+      PRAYER_META.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'prayer-row';
+        row.dataset.key = p.key;
+
+        const isCurrent = status.currentKey === p.key;
+        const isNext = status.nextKey === p.key;
+
+        if (isCurrent) row.classList.add('is-current');
+        else if (isNext) row.classList.add('is-next');
+
+        let tagHtml = '';
+        if (isCurrent) tagHtml = '<span class="prayer-tag">Semasa</span>';
+        else if (isNext) tagHtml = '<span class="prayer-tag">Seterusnya</span>';
+
+        row.innerHTML = `
+          <div class="prayer-left">
+            <div class="prayer-icon" aria-hidden="true">${p.icon}</div>
+            <div>
+              <span class="prayer-name">${p.label}</span>
+              ${tagHtml}
+            </div>
+          </div>
+          <div class="prayer-time">${formatTime12h(state.todayTimes[p.key])}</div>
+        `;
+        el.prayerList.appendChild(row);
+      });
+    }
+
+    let lastRenderedCurrentKey = null;
+
+    function tickClockAndCountdown() {
+      const now = new Date();
+      const nowMs = now.getTime();
+
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      el.liveClock.textContent = `${hh}:${mm}:${ss}`;
+
+      if (!state.todayTimes) return;
+
+      const status = getPrayerStatus(nowMs);
+
+      if (lastRenderedCurrentKey !== status.currentKey) {
+        lastRenderedCurrentKey = status.currentKey;
+        renderPrayerList();
+      }
+
+      const diffMs = Math.max(0, status.nextMs - nowMs);
+      const totalSec = Math.floor(diffMs / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      el.nextPrayerName.textContent = status.nextLabel;
+      el.nextPrayerTime.textContent = formatTime12h(status.nextMs);
+      el.countdownTimer.textContent = `${String(hrs).padStart(2, '0')}j ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+
+      const totalSpan = Math.max(1, status.nextMs - status.prevMs);
+      const elapsed = Math.max(0, nowMs - status.prevMs);
+      const pct = Math.min(92, Math.max(14, Math.round((elapsed / totalSpan) * 100)));
+      el.liquidWaveFill.style.height = `${pct}%`;
+      el.progressCaption.textContent = `${pct}% perjalanan menuju waktu ${status.nextLabel}`;
+    }
+
+    /* ==========================================================================
+       8. LOGIK 1 HADIS 1 HARI (PERTUKARAN AUTOMATIK, NAVIGASI & KONGSI)
+       ========================================================================== */
+    function initHadisOfTheDay() {
+      const dayOfYear = getDayOfYear(new Date());
+      state.todayHadisIndex = dayOfYear % KOLEKSI_HADIS.length;
+      state.hadisIndex = state.todayHadisIndex;
+      renderHadis(false);
+    }
+
+    function renderHadis(animate = true) {
+      const h = KOLEKSI_HADIS[state.hadisIndex];
+      const updateDOM = () => {
+        const isToday = state.hadisIndex === state.todayHadisIndex;
+        el.hadisDayBadge.textContent = isToday
+          ? `Hadis Hari Ini (#${state.hadisIndex + 1}/${KOLEKSI_HADIS.length})`
+          : `Arkib Hadis (#${state.hadisIndex + 1}/${KOLEKSI_HADIS.length})`;
+
+        el.hadisTheme.innerHTML = `&#10024; ${h.tajuk}`;
+        el.hadisArabic.textContent = h.arab;
+        el.hadisTranslation.textContent = h.terjemahan;
+        el.hadisSource.textContent = `— ${h.sumber}`;
+        el.hadisLesson.innerHTML = `<strong>Pengajaran Hari Ini:</strong> ${h.pengajaran}`;
+      };
+
+      if (!animate) {
+        updateDOM();
+        return;
+      }
+
+      el.hadisBody.classList.add('is-switching');
+      setTimeout(() => {
+        updateDOM();
+        el.hadisBody.classList.remove('is-switching');
+      }, 220);
+    }
+
+    function buildHadisShareText() {
+      const h = KOLEKSI_HADIS[state.hadisIndex];
+      return `*1 Hadis 1 Hari — ${h.tajuk}*\n\n${h.arab}\n\n${h.terjemahan}\n(${h.sumber})\n\n*Pengajaran:* ${h.pengajaran}`;
+    }
+
+    function copyCurrentHadis() {
+      const text = buildHadisShareText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Hadis berjaya disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function shareToWhatsApp() {
+      const text = encodeURIComponent(buildHadisShareText());
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ==========================================================================
+       8B. PENJANA KAD POSTER HADIS (PNG 1080x1350 UNTUK WHATSAPP STATUS / IG)
+       ========================================================================== */
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let currentLine = words[0] || '';
+      for (let i = 1; i < words.length; i++) {
+        const testLine = currentLine + ' ' + words[i];
+        if (ctx.measureText(testLine).width <= maxWidth) {
+          currentLine = testLine;
+        } else {
+          lines.push(currentLine);
+          currentLine = words[i];
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function openHadisPosterModal() {
+      const h = KOLEKSI_HADIS[state.hadisIndex];
+      const canvas = document.createElement('canvas');
+      const W = 1080;
+      const H = 1350;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // 1. Latar belakang gradien zamrud laut gelap
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#042f2e');
+      bgGrad.addColorStop(0.52, '#064e3b');
+      bgGrad.addColorStop(1, '#082f49');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Kesan cecair lembut (liquid glowing orbs)
+      const drawOrb = (cx, cy, radius, color) => {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        g.addColorStop(0, color);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      drawOrb(180, 210, 420, 'rgba(52, 211, 153, 0.32)');
+      drawOrb(920, 360, 380, 'rgba(56, 189, 248, 0.28)');
+      drawOrb(540, 1180, 460, 'rgba(16, 185, 129, 0.26)');
+
+      // 3. Kad kaca cecair utama
+      drawRoundRect(ctx, 64, 72, W - 128, H - 144, 52);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.stroke();
+
+      // 4. Pil header "1 HADIS 1 HARI"
+      const pillW = 410;
+      const pillH = 62;
+      drawRoundRect(ctx, (W - pillW) / 2, 126, pillW, pillH, 31);
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.2)';
+      ctx.fill();
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('1 HADIS 1 HARI  •  SOLAT MY', W / 2, 166);
+
+      // 5. Tajuk Tema Hadis
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+      const titleLines = wrapCanvasText(ctx, h.tajuk, W - 220);
+      let cursorY = 255;
+      titleLines.forEach(line => {
+        ctx.fillText(line, W / 2, cursorY);
+        cursorY += 52;
+      });
+
+      // 6. Kotak Teks Arab
+      cursorY += 22;
+      ctx.font = '700 54px "Amiri", serif';
+      const arabicLines = wrapCanvasText(ctx, h.arab, W - 260);
+      const arabicBoxH = Math.max(170, arabicLines.length * 88 + 70);
+
+      drawRoundRect(ctx, 112, cursorY, W - 224, arabicBoxH, 34);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      let arabY = cursorY + 84;
+      arabicLines.forEach(line => {
+        ctx.fillText(line, W / 2, arabY);
+        arabY += 88;
+      });
+
+      // 7. Terjemahan Bahasa Melayu
+      cursorY += arabicBoxH + 64;
+      ctx.fillStyle = '#ecfdf5';
+      ctx.font = '600 34px "Plus Jakarta Sans", sans-serif';
+      const transLines = wrapCanvasText(ctx, h.terjemahan, W - 230);
+      transLines.forEach(line => {
+        ctx.fillText(line, W / 2, cursorY);
+        cursorY += 50;
+      });
+
+      // 8. Sumber Hadis
+      cursorY += 16;
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`— ${h.sumber}`, W / 2, cursorY);
+
+      // 9. Kotak Pengajaran Hari Ini
+      ctx.font = '500 27px "Plus Jakarta Sans", sans-serif';
+      const lessonLines = wrapCanvasText(ctx, h.pengajaran, W - 270);
+      const lessonBoxH = lessonLines.length * 40 + 82;
+      const lessonBoxY = Math.min(H - 190 - lessonBoxH, Math.max(cursorY + 46, H - 360));
+
+      drawRoundRect(ctx, 112, lessonBoxY, W - 224, lessonBoxH, 28);
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.14)';
+      ctx.fill();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PENGAJARAN HARI INI', W / 2, lessonBoxY + 42);
+
+      ctx.fillStyle = '#d1fae5';
+      ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+      let lessonY = lessonBoxY + 84;
+      lessonLines.forEach(line => {
+        ctx.fillText(line, W / 2, lessonY);
+        lessonY += 38;
+      });
+
+      // 10. Watermark / Nama Aplikasi di Footer
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+      ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Waktu Solat MY  •  Liquid Edition', W / 2, H - 112);
+
+      lastGeneratedPosterDataUrl = canvas.toDataURL('image/png');
+      el.posterPreviewImg.src = lastGeneratedPosterDataUrl;
+      el.posterModal.classList.add('open');
+    }
+
+    function downloadPosterImage() {
+      if (!lastGeneratedPosterDataUrl) return;
+      const link = document.createElement('a');
+      link.download = `1-hadis-1-hari-${state.hadisIndex + 1}.png`;
+      link.href = lastGeneratedPosterDataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Kad Poster Hadis berjaya dimuat turun!');
+    }
+
+    /* ==========================================================================
+       9. PENDAFTARAN ACARA (EVENT LISTENERS) & PEMULAAN APLIKASI
+       ========================================================================== */
+    function initEvents() {
+      el.themeToggle.addEventListener('click', () => {
+        const nextTheme = state.theme === 'light' ? 'dark' : 'light';
+        applyTheme(nextTheme);
+        showToast(nextTheme === 'dark' ? 'Mod Gelap diaktifkan' : 'Mod Cerah diaktifkan');
+      });
+
+      // Buka & cari dalam Modal 59 Zon JAKIM
+      el.openZoneModalBtn.addEventListener('click', () => {
+        el.zoneSearchInput.value = '';
+        renderZoneList('');
+        el.zoneModal.classList.add('open');
+        setTimeout(() => el.zoneSearchInput.focus(), 120);
+      });
+
+      el.zoneSearchInput.addEventListener('input', (e) => {
+        renderZoneList(e.target.value);
+      });
+
+      const closeZoneModal = () => el.zoneModal.classList.remove('open');
+      el.closeZoneModal.addEventListener('click', closeZoneModal);
+      el.zoneModal.addEventListener('click', (e) => {
+        if (e.target === el.zoneModal) closeZoneModal();
+      });
+
+      el.prevHadisBtn.addEventListener('click', () => {
+        state.hadisIndex = (state.hadisIndex - 1 + KOLEKSI_HADIS.length) % KOLEKSI_HADIS.length;
+        renderHadis(true);
+      });
+
+      el.nextHadisBtn.addEventListener('click', () => {
+        state.hadisIndex = (state.hadisIndex + 1) % KOLEKSI_HADIS.length;
+        renderHadis(true);
+      });
+
+      el.todayHadisBtn.addEventListener('click', () => {
+        state.hadisIndex = state.todayHadisIndex;
+        renderHadis(true);
+        showToast('Memaparkan Hadis Hari Ini');
+      });
+
+      // Modal Kad Poster Hadis
+      el.posterHadisBtn.addEventListener('click', openHadisPosterModal);
+      el.downloadPosterBtn.addEventListener('click', downloadPosterImage);
+      const closePosterModal = () => el.posterModal.classList.remove('open');
+      el.closePosterModal.addEventListener('click', closePosterModal);
+      el.posterModal.addEventListener('click', (e) => {
+        if (e.target === el.posterModal) closePosterModal();
+      });
+
+      el.copyHadisBtn.addEventListener('click', copyCurrentHadis);
+      el.shareWaBtn.addEventListener('click', shareToWhatsApp);
+
+      if (el.installAppBtn) {
+        el.installAppBtn.addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice.outcome === 'accepted') {
+              showToast('Terima kasih! Aplikasi sedang dipasang.');
+            }
+          } else {
+            el.installModal.classList.add('open');
+          }
+        });
+      }
+
+      const closeModal = () => el.installModal.classList.remove('open');
+      if (el.closeInstallModal) el.closeInstallModal.addEventListener('click', closeModal);
+      if (el.confirmCloseModal) el.confirmCloseModal.addEventListener('click', closeModal);
+      if (el.installModal) {
+        el.installModal.addEventListener('click', (e) => {
+          if (e.target === el.installModal) closeModal();
+        });
+      }
+    }
+
+    function bootApp() {
+      applyTheme(state.theme);
+      initPwaSupport();
+      updateZoneBadge();
+      initHadisOfTheDay();
+      initEvents();
+      loadPrayerTimes(state.zone);
+      setInterval(tickClockAndCountdown, 1000);
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
