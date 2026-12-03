@@ -1,5 +1,6 @@
-Waktu Solat MY V2.2 - Fasa 2A Preview
-Baseline: Fasa 1 ZIP, commit rujukan c3285a3 (belum dibandingkan dengan GitHub).
-Upload enam fail ke dev-v22 sahaja.
-GPS atas permintaan, 16 pusat bandar anggaran, koordinat manual, bearing utara benar dan jarak sfera. Lokasi terakhir disimpan secara lokal. Tiada sensor kompas. Doa masih placeholder. Offline Engine tidak diubah.
+Waktu Solat MY V2.2 - Fasa 2A.1 Preview
+Baseline: Fasa 2A ZIP. Upload ke dev-v22 sahaja.
+Ikon Kaabah, apple-touch-icon PNG, timeout AbortController, dark mode, ikon PNG anti-aliased dan maskable.
+Offline Engine V2.1.1 dan LocalStorage dikekalkan. Ikon/manifest lama mungkin kekal dalam cache PWA sedia ada; uji pada pemasangan preview baharu.
+Sensor kompas sebenar: Fasa 2B.
 Proxpert Design (MY)
