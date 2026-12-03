@@ -11,3 +11,5 @@ Fasa 2B: live compass opt-in; iOS permission, absolute Android events, portrait 
 
 V2.2 Fasa 2B.1 - Smart Alignment UX
 Fixed target, live residual angle, gold/amber/green status and explicit quality reasons. Static fallback remains. No automatic magnetic declination. Device UAT required.
+
+Fasa 2B.2: diagnostik sensor, eksport/import JSON tasbih (ganti, bukan merge). LocalStorage wsmy_tasbih_v21 kekal. Gunakan origin tetap. Backup lama perlu dieksport dari origin lama; patch tidak boleh membaca origin lain.
