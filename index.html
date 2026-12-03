@@ -1087,7 +1087,9 @@
 
 /* V2.1 Liquid Tasbih */
 #tasbihPanel{display:grid;gap:16px}.tas-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.tas-head h2{font-size:1.2rem}.tas-muted{color:var(--text-secondary);font-size:.78rem}.tas-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tas-stat{background:var(--accent-soft);padding:12px;border-radius:16px}.tas-stat strong{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}.tas-select{width:100%;font:inherit;color:var(--text-primary);background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:14px;padding:12px}.tas-center{text-align:center}.tas-arab{font-family:Amiri,serif;font-size:2rem;color:var(--accent)}.tas-orb{position:relative;display:grid;place-items:center;width:min(240px,75vw);aspect-ratio:1;margin:10px auto;border-radius:50%;border:2px solid #b9e7d5;background:radial-gradient(circle at 30% 15%,#72c9aa,#126c54 48%,#073c30);box-shadow:0 12px 35px #07533e40,inset 0 0 25px #b8ffe344;color:white;overflow:hidden;isolation:isolate;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.tas-orb:active{transform:scale(.94)}.tas-orb.done{border-color:#e6c77d;box-shadow:0 0 0 5px #c9a66b44,0 12px 35px #07533e40}.tas-orb:before{content:'';position:absolute;inset:8% 40% 76% 12%;border-radius:50%;background:#ffffff38;transform:rotate(-25deg);z-index:2;pointer-events:none}.tas-water{position:absolute;bottom:0;left:0;width:100%;height:0;background:linear-gradient(#48cba9,#08765b);transition:height .35s ease;z-index:-1}.tas-water:before{content:'';position:absolute;top:-12px;left:-50%;width:200%;height:24px;background:radial-gradient(ellipse at center,#48cba9 68%,transparent 70%) 0 0/60px 24px repeat-x;animation:taswave 3s linear infinite}@keyframes taswave{to{transform:translateX(60px)}}#tasbihPanel[hidden] .tas-water:before{animation-play-state:paused}.tas-orb strong{font-size:4rem;line-height:1.1;font-variant-numeric:tabular-nums}.tas-orb small{display:block;font-size:.8rem;color:#e1f8ed}.tas-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tas-progress{height:6px;background:var(--accent-soft);border-radius:10px;overflow:hidden}.tas-progress span{display:block;height:100%;background:#c9a66b;transition:width .3s}.tas-history{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end}.tas-day{text-align:center;font-size:.65rem;min-width:0;overflow-wrap:anywhere}.tas-bar{height:65px;display:flex;align-items:end;justify-content:center}.tas-bar i{width:70%;background:var(--accent);border-radius:5px 5px 0 0}.tas-day:last-child i{background:#c9a66b}.tas-credit{display:block;margin-top:6px;font-weight:700;color:var(--text-secondary)}.tas-msg{min-height:1.5em;color:var(--accent);font-weight:700;font-size:.85rem}.tas-switch{display:flex;align-items:center;gap:8px;font-size:.8rem}.tas-switch input{width:20px;height:20px;accent-color:#08765b}@media(prefers-reduced-motion:reduce){.tas-water:before{animation:none}.tas-orb,.tas-water{transition:none}}
-</style>
+
+    #installModal [hidden]{display:none!important} #installModal .liquid-modal{max-height:85vh;overflow-y:auto} #installModal .modal-step-card svg{display:block;margin:8px 0;color:var(--text-primary)}
+  </style>
 </head>
 <body>
 
@@ -1254,7 +1256,7 @@
     </main>
 
     <section id="dailyPreview" class="liquid-card"><div class="section-head"><h2 class="section-title">1 Hadis 1 Hari</h2><button class="liquid-btn" data-go="hadis">Baca hadis ›</button></div><strong id="dailyTitle"></strong><p id="dailyText"></p></section>
-<section id="settingsPanel" class="liquid-card" hidden><h2>Tetapan</h2><p>Peribadikan pengalaman anda.</p><div class="settings-actions"><button class="liquid-btn" id="settingsZone">Tukar zon</button><button class="liquid-btn" id="settingsTheme">Tukar tema</button><button class="liquid-btn" id="settingsInstall">Pasang aplikasi</button><button class="liquid-btn" id="refreshData">Semak data semula</button></div><p>Waktu Solat MY V2.1 · Islamic Liquid Premium</p></section>
+<section id="settingsPanel" class="liquid-card" hidden><h2>Tetapan</h2><p>Peribadikan pengalaman anda.</p><div class="settings-actions"><button class="liquid-btn" id="settingsZone">Tukar zon</button><button class="liquid-btn" id="settingsTheme">Tukar tema</button><button class="liquid-btn" id="settingsInstall">Pasang aplikasi</button><button class="liquid-btn" id="refreshData">Semak data semula</button></div><p>Waktu Solat MY V2.1.2 · Islamic Liquid Premium</p></section>
 <section id="tasbihPanel" class="liquid-card" hidden aria-label="Liquid Tasbih">
 <div class="tas-head"><div><h2>Liquid Tasbih</h2><p class="tas-muted">Ruang zikir peribadi</p></div><span class="tas-muted">V2.1</span></div>
 <div class="tas-stats"><div class="tas-stat"><span class="tas-muted">Jumlah Zikir Hari Ini</span><strong id="tasToday">0</strong></div><div class="tas-stat"><span class="tas-muted">7 hari terakhir</span><strong id="tasWeek">0</strong></div></div>
@@ -1278,19 +1280,17 @@
         <h3 id="installModalTitle">&#128242; Pasang di Skrin Utama Telefon</h3>
         <button id="closeInstallModal" class="liquid-btn icon-only" type="button" aria-label="Tutup">&times;</button>
       </div>
-      <p style="font-size: 0.86rem; color: var(--text-secondary);">
-        Simpan aplikasi ini ke skrin utama telefon anda supaya ia boleh dibuka dalam mod skrin penuh seperti aplikasi sebenar:
-      </p>
-      <div class="modal-steps">
-        <div class="modal-step-card">
-          <strong>Pengguna Android (Chrome):</strong>
-          Tekan ikon <b>3 titik (&#8942;)</b> di penjuru atas kanan pelayar, kemudian pilih <b>"Add to Home screen"</b> atau <b>"Install app"</b>.
-        </div>
-        <div class="modal-step-card">
-          <strong>Pengguna iPhone (Safari):</strong>
-          Tekan ikon <b>Kongsi (Share)</b> di bahagian bawah skrin, skrol ke bawah dan pilih <b>"Add to Home Screen"</b>.
-        </div>
+      <p id="installIntro" style="font-size:.86rem;color:var(--text-secondary)">Pasang Waktu Solat MY pada skrin utama.</p>
+      <div id="installIOS" class="modal-steps" hidden>
+        <div class="modal-step-card"><strong>1. Buka melalui Safari</strong>Jika menggunakan WhatsApp atau Facebook, salin pautan di bawah dan tampal dalam Safari.</div>
+        <div class="modal-step-card"><strong>2. Tekan Kongsi (Share)</strong><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M8 9H5v12h14V9h-3"/></svg> Cari ikon kotak dengan anak panah ke atas pada toolbar Safari. Jika tidak kelihatan, ketik skrin atau buka menu Safari.</div>
+        <div class="modal-step-card"><strong>3. Add to Home Screen</strong>Skrol menu Kongsi dan pilih Tambah ke Skrin Utama. Jika tiada, semak Edit Actions jika tersedia.</div>
+        <div class="modal-step-card"><strong>4. Tekan Add</strong>Aktifkan Open as Web App jika pilihan itu dipaparkan.</div>
       </div>
+      <div id="installOther" class="modal-steps" hidden><div class="modal-step-card"><strong>Pasang melalui menu pelayar</strong>Pada Chrome, tekan menu tiga titik dan pilih Install app atau Add to Home screen jika tersedia.</div></div>
+      <div id="installBrowserNote" class="modal-step-card" hidden>Pelayar dalaman mungkin tidak menyokong pemasangan. Buka pautan dalam Safari (iPhone) atau Chrome (Android).</div>
+      <button id="copyInstallLink" class="liquid-btn" type="button" style="width:100%;margin:8px 0">Salin pautan aplikasi</button>
+      <p id="installCopyStatus" role="status" style="overflow-wrap:anywhere;font-size:.8rem"></p>
       <button id="confirmCloseModal" class="liquid-btn primary" type="button" style="width: 100%;">
         Faham, Terima Kasih
       </button>
@@ -1695,17 +1695,35 @@
       }
     }
 
+    function pwaStandalone(){return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;}
+    function syncInstallButtons(){const installed=pwaStandalone(); [el.installAppBtn,document.getElementById('settingsInstall')].forEach(b=>{if(b)b.style.display=installed?'none':'';});}
+    function openInstallGuide(){
+      const ua=navigator.userAgent||'';
+      const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      const embedded=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|TikTok/i.test(ua);
+      document.getElementById('installIOS').hidden=!ios;
+      document.getElementById('installOther').hidden=ios;
+      document.getElementById('installBrowserNote').hidden=!embedded;
+      document.getElementById('installCopyStatus').textContent='';
+      el.installModal.classList.add('open');
+    }
     function initPwaSupport() {
-      if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(console.warn);
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-
-      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-      if (isStandalone && el.installAppBtn) {
-        el.installAppBtn.style.display = 'none';
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        let hadController=!!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)showToast('Versi baharu tersedia. Buka semula aplikasi untuk mengemas kini.');hadController=true;});
+        navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});}).catch(console.warn);
       }
+      window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;});
+      window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;syncInstallButtons();el.installModal.classList.remove('open');});
+      const media=matchMedia('(display-mode: standalone)');
+      if(media.addEventListener)media.addEventListener('change',syncInstallButtons);
+      syncInstallButtons();
+      document.getElementById('copyInstallLink').onclick=async()=>{
+        const link='https://waktu-solat-my.pages.dev/';
+        const status=document.getElementById('installCopyStatus');
+        try{await navigator.clipboard.writeText(link);status.textContent='Pautan disalin. Tampal dalam Safari atau Chrome.';}
+        catch(e){status.textContent='Salin pautan ini secara manual: '+link;}
+      };
     }
 
     function renderZoneList(query = '') {
@@ -2259,16 +2277,12 @@
 
       if (el.installAppBtn) {
         el.installAppBtn.addEventListener('click', async () => {
-          if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-            if (choice.outcome === 'accepted') {
-              showToast('Terima kasih! Aplikasi sedang dipasang.');
-            }
-          } else {
-            el.installModal.classList.add('open');
-          }
+          if(pwaStandalone())return;
+          if(deferredInstallPrompt){
+            const prompt=deferredInstallPrompt;deferredInstallPrompt=null;
+            try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted')showToast('Terima kasih! Aplikasi sedang dipasang.');}
+            catch(e){openInstallGuide();}
+          }else openInstallGuide();
         });
       }
 
