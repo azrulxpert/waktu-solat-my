@@ -1,7 +1,5 @@
-Waktu Solat MY V2.2 — Fasa 1 Preview
-Baseline: V2.1.2 Stable ZIP; commit rujukan c66654b (belum disahkan byte-for-byte terhadap GitHub).
-Upload enam fail ke branch dev-v22 sahaja. Jangan merge ke main sebelum UAT.
-Kiblat dan Doa ialah ruang modul sahaja; tiada sensor atau kandungan doa sebenar.
-Offline Engine V2.1.1 dan LocalStorage asal dikekalkan.
-Preview origin berasingan daripada production.
+Waktu Solat MY V2.2 - Fasa 2A Preview
+Baseline: Fasa 1 ZIP, commit rujukan c3285a3 (belum dibandingkan dengan GitHub).
+Upload enam fail ke dev-v22 sahaja.
+GPS atas permintaan, 16 pusat bandar anggaran, koordinat manual, bearing utara benar dan jarak sfera. Lokasi terakhir disimpan secara lokal. Tiada sensor kompas. Doa masih placeholder. Offline Engine tidak diubah.
 Proxpert Design (MY)
