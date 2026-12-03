@@ -3,7 +3,7 @@ Baseline: Fasa 2A ZIP. Upload ke dev-v22 sahaja.
 Ikon Kaabah, apple-touch-icon PNG, timeout AbortController, dark mode, ikon PNG anti-aliased dan maskable.
 Offline Engine V2.1.1 dan LocalStorage dikekalkan. Ikon/manifest lama mungkin kekal dalam cache PWA sedia ada; uji pada pemasangan preview baharu.
 Sensor kompas sebenar: Fasa 2B.
-Proxpert Design (MY)
+Azrul - ProxpertDesign (MY)
 
 Fasa 2A.2: modern dial; direct coordinate rendering for direction marker. Offline Engine unchanged.
 
@@ -22,3 +22,5 @@ Hijau hanya penjajaran sasaran paparan, bukan pengesahan kiblat. Rujukan utara d
 
 
 Fasa 3A: 30 entri dalam 10 kategori; Arab, Rumi, maksud Melayu olahan, rujukan. Dua entri menggunakan lafaz perlindungan sama untuk konteks berlainan. Petikan dilabel. Semakan agama/editorial sebelum produksi disarankan. Buka online sekali pada alias dev-v22 untuk cache HTML terkini; kemudian uji offline. Carian, kegemaran dan poster ditangguh ke 3B. sw.js tidak berubah.
+
+Phase 3B: search, local favourites, share, Canvas PNG, embedded Amiri (license in HTML). SW unchanged. Test on same preview origin.
