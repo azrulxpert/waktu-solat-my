@@ -1,3 +1,4 @@
-Waktu Solat MY V2.1 — Liquid Tasbih Edition
-Dibangunkan oleh: Proxpert Design (MY)
-Ekstrak semua fail. Uji dengan python -m http.server 8080, buka http://localhost:8080. Untuk Cloudflare Pages, muat naik kandungan folder ke projek ujian HTTPS. PWA memerlukan semua fail. HTML tunggal untuk ujian UI sahaja. Jika versi lama masih muncul, tutup semua tab aplikasi dan buka semula selepas service worker baharu aktif. Rekod tasbih disimpan setempat; reset sesi tidak memadam rekod harian. Mod selepas solat 33+33+33. Getaran bergantung pada pelayar; iOS lazimnya tidak menyokong. Notifikasi lengkap dalam aplikasi sahaja. Uji API, poster, pemasangan dan offline pada peranti sebenar sebelum penerbitan.
+Waktu Solat MY V2.1.2 Stable
+Frontend V2.1.2 + Offline Engine V2.1.1 (Network First).
+Upload all six files to repository root. Preserve LocalStorage.
+Proxpert Design (MY)
