@@ -15,3 +15,7 @@ Fixed target, live residual angle, gold/amber/green status and explicit quality 
 Fasa 2B.2: diagnostik sensor, eksport/import JSON tasbih (ganti, bukan merge). LocalStorage wsmy_tasbih_v21 kekal. Gunakan origin tetap. Backup lama perlu dieksport dari origin lama; patch tidak boleh membaca origin lain.
 
 Fasa 2B.3: Adaptive Alignment. Green = compass alignment only, not verified qibla accuracy. Known north reference, <=3 degrees raw and filtered, stable >=700ms, reported accuracy <=5 degrees if available. Unknown accuracy and location quality remain warnings; known poor accuracy blocks green. Amber <=10 degrees. No automatic declination. Use same preview origin. Offline engine and tasbih unchanged. Physical UAT pending.
+
+
+Fasa 2B.4 — Dual-State Adaptive Alignment
+Hijau hanya penjajaran sasaran paparan, bukan pengesahan kiblat. Rujukan utara dan GPS dilaporkan berasingan; ketepatan sensor rendah masih menyekat hijau. Toleransi 3 darjah, kestabilan 700 ms. Amaran kekal. Gunakan alias preview sama. sw.js tidak diubah.
