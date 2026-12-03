@@ -24,3 +24,6 @@ Hijau hanya penjajaran sasaran paparan, bukan pengesahan kiblat. Rujukan utara d
 Fasa 3A: 30 entri dalam 10 kategori; Arab, Rumi, maksud Melayu olahan, rujukan. Dua entri menggunakan lafaz perlindungan sama untuk konteks berlainan. Petikan dilabel. Semakan agama/editorial sebelum produksi disarankan. Buka online sekali pada alias dev-v22 untuk cache HTML terkini; kemudian uji offline. Carian, kegemaran dan poster ditangguh ke 3B. sw.js tidak berubah.
 
 Phase 3B: search, local favourites, share, Canvas PNG, embedded Amiri (license in HTML). SW unchanged. Test on same preview origin.
+
+
+V2.2 Phase 3B.1: Shared premium Canvas poster studio for Hadis and Doa; three themes and sizes, Amiri, adaptive layout, PNG download/share. Offline engine unchanged. Device UAT required.
