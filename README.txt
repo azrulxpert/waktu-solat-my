@@ -6,3 +6,5 @@ Sensor kompas sebenar: Fasa 2B.
 Proxpert Design (MY)
 
 Fasa 2A.2: modern dial; direct coordinate rendering for direction marker. Offline Engine unchanged.
+
+Fasa 2B: live compass opt-in; iOS permission, absolute Android events, portrait flat only. North reference user-confirmed; optional manual declination. Green requires fresh GPS <=100m, reported sensor accuracy <=5 degrees, alignment <=3 degrees for 700ms. Android may not report accuracy: gold estimate only. No automatic magnetic model. Offline engine unchanged. Physical UAT pending.
