@@ -4,3 +4,5 @@ SW, manifest, ikon, kandungan agama dan storan asal tidak diubah. Deploy index.h
 Semakan sintaks JS dan ID HTML lulus. UAT browser/peranti, semakan editorial agama dan jadual rasmi masih diperlukan.
 
 RC4.1: Signature SVG only - tapered minarets, circular-arc crescents and five-point stars. No script or offline changes.
+
+RC4.2: Islamic Ambient Background, jadual solat dan Floating Liquid Glass Navigation. CSS sahaja; JS dan Offline Engine tidak diubah.

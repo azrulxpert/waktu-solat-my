@@ -1193,7 +1193,29 @@ License: OFL
 .signature-art{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.86}.hero-card:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071f20a8 0%,#071f2066 54%,#071f2026 100%);pointer-events:none}.sig-moon,.sig-sun{display:none}.hero-card[data-scene=fajr] .sig-moon,.hero-card[data-scene=isha] .sig-moon,.hero-card[data-scene=dhuhr] .sig-sun,.hero-card[data-scene=asr] .sig-sun,.hero-card[data-scene=maghrib] .sig-sun{display:block}.hero-card[data-scene=dhuhr] .sig-sun{transform:translateY(-40px)}.hero-card[data-scene=maghrib] .sig-sun{transform:translateY(25px)}
 .hero-card .clockline,.hero-card .date-masihi,.hero-card .date-hijri,.hero-card .progress-caption{color:#f0f4ef}.hero-card .countdown-label{color:#f1dba5;letter-spacing:.09em}.hero-card .next-prayer-name{font-size:clamp(1.6rem,5vw,2.4rem);flex-wrap:wrap;justify-content:flex-start;column-gap:16px;color:#fff}.hero-card .next-prayer-at{font-size:1.05rem;color:#fff;white-space:nowrap}.hero-card .countdown-timer{font-size:clamp(1.55rem,5vw,2.15rem);color:#ffe0a0;margin:5px 0 12px}.signature-progress{height:5px;background:#ffffff35;border-radius:99px;overflow:hidden}.signature-progress span{display:block;width:0;height:100%;background:#dfc58d;border-radius:99px;transition:width .5s ease}.hero-card .progress-caption{margin-top:7px}.hero-card .countdown-vessel{overflow:visible}.hero-card .liquid-wave-fill{display:none}
 @media(min-width:720px){.hero-card{min-height:270px}.hero-card .next-prayer-name{justify-content:space-between}.hero-card .signature-art{width:65%;left:auto}.hero-card .countdown-content{padding-right:0}}@media(max-width:360px){.hero-card{padding:16px}.hero-card .next-prayer-name{font-size:1.6rem}.hero-card .next-prayer-at{font-size:.95rem}}
-</style></head>
+</style><style id="rc42-ambient">
+:root{--ambient-top:#f8f7ef;--ambient-mid:#e6efe7;--ambient-end:#d9e8df;--ambient-line:#9b8350;--schedule-bg:rgba(255,255,255,.78);--schedule-row:rgba(255,255,255,.58);--nav-bg:rgba(250,250,244,.94);--nav-ink:#31594a;--nav-active:#164c39;--nav-active-ink:#fff8e6;--nav-edge:#b9a477}
+[data-theme="dark"]{--ambient-top:#0a211b;--ambient-mid:#14392e;--ambient-end:#0a211c;--ambient-line:#dfc58d;--schedule-bg:rgba(13,42,34,.91);--schedule-row:rgba(255,255,255,.035);--nav-bg:rgba(15,46,37,.94);--nav-ink:#c3ded0;--nav-active:#dfc58d;--nav-active-ink:#17382c;--nav-edge:#8d805d}
+body{background-color:var(--ambient-end);background-image:radial-gradient(ellipse at 85% 8%,rgba(190,158,91,.13),transparent 42%),radial-gradient(ellipse at 12% 65%,rgba(66,148,111,.13),transparent 55%),linear-gradient(145deg,var(--ambient-top),var(--ambient-mid) 52%,var(--ambient-end));background-attachment:fixed;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23a78c53' stroke-width='1'%3E%3Cpath d='M48 5 61 31 91 48 61 65 48 91 35 65 5 48 35 31Z M48 19 77 48 48 77 19 48Z M0 0 18 0 0 18Z M96 0 78 0 96 18Z M0 96 18 96 0 78Z M96 96 78 96 96 78Z'/%3E%3C/g%3E%3C/svg%3E");mask-image:linear-gradient(145deg,transparent 10%,#000 65%);-webkit-mask-image:linear-gradient(145deg,transparent 10%,#000 65%)}
+#solatPanel{background:var(--schedule-bg);border:1px solid color-mix(in srgb,var(--ambient-line) 40%,transparent);border-radius:25px;box-shadow:0 16px 42px #09291d18,inset 0 1px 0 #ffffff24;padding:clamp(14px,3vw,24px)}
+#solatPanel .section-head{padding:4px 2px 12px;border-bottom:1px solid var(--glass-border);margin-bottom:12px;gap:8px;flex-wrap:wrap}
+#solatPanel .section-title{font-size:1.05rem;letter-spacing:-.025em}
+#solatPanel .section-sub{border:1px solid var(--glass-border);border-radius:20px;padding:4px 10px}
+#solatPanel .prayer-row{background:var(--schedule-row);border:1px solid var(--glass-border);border-radius:15px;padding:9px 12px;min-height:49px;transform:none}
+#solatPanel .prayer-row.is-current{background:linear-gradient(110deg,#23634b,#174c3b);color:#fff;border-color:#6c9b7e;box-shadow:inset 3px 0 #dfc58d}
+#solatPanel .prayer-row.is-current .prayer-tag{background:#dcebe2;color:#174b39}
+#solatPanel .prayer-row.is-next{border-color:var(--ambient-line);box-shadow:inset 3px 0 var(--ambient-line)}
+#solatPanel .prayer-icon{border-radius:12px}
+.bottom-nav{width:min(calc(100% - 24px),600px);bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:7px;gap:4px;border-radius:27px;background:var(--nav-bg);border:1px solid var(--nav-edge);box-shadow:0 12px 35px #061d2850,inset 0 1px 0 #ffffff35;backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%)}
+.bottom-nav button{min-width:0;min-height:54px;padding:7px 2px 6px;gap:4px;border-radius:19px;color:var(--nav-ink);font-size:clamp(.65rem,2.6vw,.77rem);font-weight:650;position:relative;transition:background .2s,color .2s,transform .2s}
+.bottom-nav svg{width:23px;height:23px;stroke-width:1.8;flex-shrink:0}
+.bottom-nav button[aria-current=page]{background:var(--nav-active);color:var(--nav-active-ink);box-shadow:0 4px 12px #071f2630,inset 0 1px 0 #ffffff45;font-weight:800}
+.bottom-nav button:focus-visible{outline:2px solid var(--ambient-line);outline-offset:2px}
+@media(hover:hover){.bottom-nav button:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.bottom-nav button{transition:none}.bottom-nav button:hover{transform:none}}
+</style>
+</head>
 <body>
 
   <!-- Penapis SVG Gooey untuk Kesan Metaball Cecair di Latar Belakang -->
