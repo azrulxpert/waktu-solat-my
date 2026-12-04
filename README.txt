@@ -24,3 +24,5 @@ RC4.4 Islamic Liquid Experience
 - Semakan sintaks JS dan ID HTML lulus; ujian Chromium disekat oleh polisi persekitaran. UAT peranti diperlukan.
 
 RC4.5: Panduan amalan enam waktu, rujukan dan kemasan istilah Melayu. Semakan agama oleh penyemak berkelayakan masih diperlukan.
+
+RC4.5.1: Betulkan kunci panduan mengikut PRAYER_META dan tambah perlindungan jika panduan tiada. Uji enam baris, buka/tutup, timeline dan luar talian.
