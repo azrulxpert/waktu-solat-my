@@ -26,3 +26,8 @@ RC4.4 Islamic Liquid Experience
 RC4.5: Panduan amalan enam waktu, rujukan dan kemasan istilah Melayu. Semakan agama oleh penyemak berkelayakan masih diperlukan.
 
 RC4.5.1: Betulkan kunci panduan mengikut PRAYER_META dan tambah perlindungan jika panduan tiada. Uji enam baris, buka/tutup, timeline dan luar talian.
+
+RC4.6 — Panorama Islamik Dinamik
+Panorama SVG enam suasana pada halaman Solat, pilihan waktu dan akses panduan amalan. Ilustrasi artistik, bukan ukuran falak. Animasi awan dihentikan di latar belakang dan menyokong reduced motion. Jadual dilindungi daripada kegagalan panorama. Tiada API baharu.
+Deployment: gantikan index.html dan README.txt pada dev-v22 sahaja.
+Ujian Chromium dengan data simulasi: baseline dan patch masing-masing enam baris dan enam panduan; enam pilihan panorama dan butang panduan lulus. Sintaks dan ID HTML lulus. UAT peranti, API sebenar dan PWA luar talian masih diperlukan.
