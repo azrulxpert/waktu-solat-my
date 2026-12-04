@@ -22,3 +22,5 @@ RC4.4 Islamic Liquid Experience
 - Tiada API, backend, kunci storan atau fail PWA baharu. Deploy index.html dan README.txt sahaja ke dev-v22.
 - UAT: semak harakat semua waktu, 320px/telefon/desktop, tema, countdown, buka/tutup baris, timeline, lima menu, reduced motion, zon, offline, Tasbih, Kiblat, Azan, Doa/Hadis dan rekod lama.
 - Semakan sintaks JS dan ID HTML lulus; ujian Chromium disekat oleh polisi persekitaran. UAT peranti diperlukan.
+
+RC4.5: Panduan amalan enam waktu, rujukan dan kemasan istilah Melayu. Semakan agama oleh penyemak berkelayakan masih diperlukan.
