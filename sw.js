@@ -20,7 +20,3 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{const c=await caches.open(CACHE);try{const fresh=await fetch(r);if(fresh.ok){if([url(''),HOME].includes(new URL(r.url).origin+new URL(r.url).pathname)&&(fresh.headers.get('content-type')||'').includes('text/html'))await c.put(HOME,fresh.clone());return fresh;}throw new Error('Navigation failed');}catch{return await c.match(HOME)||new Response('Aplikasi belum tersedia luar talian. Sambungkan internet dan buka semula.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());
  }else event.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(r)||fetch(r);})());
 });
-
-// Fasa 3C.2: push handlers only; original cache logic above unchanged.
-self.addEventListener('push',event=>event.waitUntil((async()=>{try{const p=event.data.json();if(typeof p.title!=='string'||typeof p.tag!=='string'||!Number.isFinite(p.due)||Date.now()-p.due>120000||p.due>Date.now()+10000)return;await self.registration.showNotification(p.title,{body:String(p.body||''),tag:p.tag,icon:url('icon-192.png'),renotify:false});}catch{}})()));
-self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=cs.find(c=>c.url.startsWith(self.registration.scope));if(c)return c.focus();return self.clients.openWindow(HOME)})())});
