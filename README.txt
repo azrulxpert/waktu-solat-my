@@ -13,3 +13,12 @@ RC4.3 Islamic Serenity Edition
 - Santapan Rohani: kandungan dan rujukan asal, tanpa data baharu.
 - V2.3 roadmap: Smart Islamic Events, Kalendar Islam, waktu Duha, audio azan dan Web Push.
 - UAT browser/peranti dan pengesahan editorial diperlukan.
+
+RC4.4 Islamic Liquid Experience
+- Amiri: ruang harakat, susunan nama dan masa, countdown lebar penuh.
+- Jadual: expandable details, sheen perlahan pada waktu semasa/seterusnya.
+- Timeline pada halaman Solat sahaja; titik menunjukkan urutan, bukan kedudukan matahari atau skala masa.
+- Navigasi: penanda bergerak, respons sentuhan lembut, animasi dihentikan apabila dokumen tersembunyi; reduced motion.
+- Tiada API, backend, kunci storan atau fail PWA baharu. Deploy index.html dan README.txt sahaja ke dev-v22.
+- UAT: semak harakat semua waktu, 320px/telefon/desktop, tema, countdown, buka/tutup baris, timeline, lima menu, reduced motion, zon, offline, Tasbih, Kiblat, Azan, Doa/Hadis dan rekod lama.
+- Semakan sintaks JS dan ID HTML lulus; ujian Chromium disekat oleh polisi persekitaran. UAT peranti diperlukan.
