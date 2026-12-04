@@ -27,3 +27,5 @@ Phase 3B: search, local favourites, share, Canvas PNG, embedded Amiri (license i
 
 
 V2.2 Phase 3B.1: Shared premium Canvas poster studio for Hadis and Doa; three themes and sizes, Amiri, adaptive layout, PNG download/share. Offline engine unchanged. Device UAT required.
+
+Fasa 3C.1: Local prayer reminders in Settings. Foreground only; no actual azan recording or Web Push yet. Audio tone requires session activation. Existing service worker unchanged.
