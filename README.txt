@@ -6,3 +6,10 @@ Semakan sintaks JS dan ID HTML lulus. UAT browser/peranti, semakan editorial aga
 RC4.1: Signature SVG only - tapered minarets, circular-arc crescents and five-point stars. No script or offline changes.
 
 RC4.2: Islamic Ambient Background, jadual solat dan Floating Liquid Glass Navigation. CSS sahaja; JS dan Offline Engine tidak diubah.
+
+
+RC4.3 Islamic Serenity Edition
+- Amiri untuk nama waktu Arab; Georgia sistem untuk Rumi; countdown tiga unit.
+- Santapan Rohani: kandungan dan rujukan asal, tanpa data baharu.
+- V2.3 roadmap: Smart Islamic Events, Kalendar Islam, waktu Duha, audio azan dan Web Push.
+- UAT browser/peranti dan pengesahan editorial diperlukan.
