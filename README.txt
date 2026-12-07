@@ -10,3 +10,5 @@ Peringatan hanya ketika aplikasi aktif; bukan jaminan notifikasi latar belakang.
 
 V2.2.1 Islamic Ambient Edition — PREVIEW sahaja.
 Muzik OFF lalai, 20%, ulangan, fade 3s/2s. Audio dicache berasingan selepas pengaktifan; jeda segera 20s ketika peringatan dan apabila tersembunyi. Autoplay/volume bergantung pada pelayar. Uji pada dev-v22, jangan merge main. Sahkan lesen audio sebelum hebahan.
+
+Patch 1: Audio & Qibla Reliability. Audio ON dan volume dipulihkan; sentuhan diperlukan selepas refresh. Loop fallback ended. Kiblat: hijau hanya apabila rujukan disahkan pengguna, GPS baharu <=100m dan ketepatan sensor dilaporkan <=5 darjah. Android tanpa ketepatan kekal anggaran. Uji pada peranti fizikal dan rujukan kiblat sah. Jangan deploy main sebelum UAT.
