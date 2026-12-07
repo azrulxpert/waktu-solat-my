@@ -12,3 +12,8 @@ V2.2.1 Islamic Ambient Edition — PREVIEW sahaja.
 Muzik OFF lalai, 20%, ulangan, fade 3s/2s. Audio dicache berasingan selepas pengaktifan; jeda segera 20s ketika peringatan dan apabila tersembunyi. Autoplay/volume bergantung pada pelayar. Uji pada dev-v22, jangan merge main. Sahkan lesen audio sebelum hebahan.
 
 Patch 1: Audio & Qibla Reliability. Audio ON dan volume dipulihkan; sentuhan diperlukan selepas refresh. Loop fallback ended. Kiblat: hijau hanya apabila rujukan disahkan pengguna, GPS baharu <=100m dan ketepatan sensor dilaporkan <=5 darjah. Android tanpa ketepatan kekal anggaran. Uji pada peranti fizikal dan rujukan kiblat sah. Jangan deploy main sebelum UAT.
+
+Patch 2: Qibla Precision Engine. Rajah arah setempat offline, pautan peta lokasi dan Kiblebulma online, sudut manual. Tiada model deklinasi automatik; sensor tidak diketahui ketepatannya tidak hijau. Uji kedua-dua peranti sebelum produksi.
+
+Patch 2 — Qibla Precision Engine (Preview)
+Kompas: rujukan utara tidak diketahui menggunakan rajah statik. Keutamaan aliran sensor mutlak Android. Orientasi potret mendatar sahaja. Sudut dan peta skematik tanpa sensor; pautan OSM dan Kiblebulma memerlukan internet. Tiada model deklinasi automatik. Ujian fizikal belum disahkan.
