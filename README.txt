@@ -14,3 +14,7 @@ Muzik OFF lalai, 20%, ulangan, fade 3s/2s. Audio dicache berasingan selepas peng
 Patch 1: Audio & Qibla Reliability. Audio ON dan volume dipulihkan; sentuhan diperlukan selepas refresh. Loop fallback ended. Kiblat: hijau hanya apabila rujukan disahkan pengguna, GPS baharu <=100m dan ketepatan sensor dilaporkan <=5 darjah. Android tanpa ketepatan kekal anggaran. Uji pada peranti fizikal dan rujukan kiblat sah. Jangan deploy main sebelum UAT.
 
 Patch 2.2 — Simple Qibla: baseline Patch 1, satu kompas, toleransi gerakan 25 darjah, hijau kekal bersyarat (kecondongan <=10 darjah). Diagnostik dilipat jika markup sepadan. Tiada pembetulan 45 darjah. UAT fizikal diperlukan.
+
+
+PATCH 2.3 — Smart Alignment
+Penjajaran stabil dipisahkan daripada kelayakan hijau. Hijau memerlukan ketepatan sensor dilaporkan <=5 darjah, rujukan utara ditetapkan, GPS baharu <=100 m, telefon rata <=10 darjah dan kestabilan 700 ms. Android tanpa ketepatan dilaporkan kekal amber. Tiada pengesahan arah fizikal. UAT peranti diperlukan. Gantikan index.html dan README.txt pada dev-v22 sahaja.
