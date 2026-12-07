@@ -13,9 +13,4 @@ Muzik OFF lalai, 20%, ulangan, fade 3s/2s. Audio dicache berasingan selepas peng
 
 Patch 1: Audio & Qibla Reliability. Audio ON dan volume dipulihkan; sentuhan diperlukan selepas refresh. Loop fallback ended. Kiblat: hijau hanya apabila rujukan disahkan pengguna, GPS baharu <=100m dan ketepatan sensor dilaporkan <=5 darjah. Android tanpa ketepatan kekal anggaran. Uji pada peranti fizikal dan rujukan kiblat sah. Jangan deploy main sebelum UAT.
 
-Patch 2: Qibla Precision Engine. Rajah arah setempat offline, pautan peta lokasi dan Kiblebulma online, sudut manual. Tiada model deklinasi automatik; sensor tidak diketahui ketepatannya tidak hijau. Uji kedua-dua peranti sebelum produksi.
-
-Patch 2 — Qibla Precision Engine (Preview)
-Kompas: rujukan utara tidak diketahui menggunakan rajah statik. Keutamaan aliran sensor mutlak Android. Orientasi potret mendatar sahaja. Sudut dan peta skematik tanpa sensor; pautan OSM dan Kiblebulma memerlukan internet. Tiada model deklinasi automatik. Ujian fizikal belum disahkan.
-
-Patch 2.1: initialize q3mode, use currentLocation, preserve hidden alternate panels.
+Patch 2.2 — Simple Qibla: baseline Patch 1, satu kompas, toleransi gerakan 25 darjah, hijau kekal bersyarat (kecondongan <=10 darjah). Diagnostik dilipat jika markup sepadan. Tiada pembetulan 45 darjah. UAT fizikal diperlukan.
