@@ -17,3 +17,5 @@ Patch 2: Qibla Precision Engine. Rajah arah setempat offline, pautan peta lokasi
 
 Patch 2 — Qibla Precision Engine (Preview)
 Kompas: rujukan utara tidak diketahui menggunakan rajah statik. Keutamaan aliran sensor mutlak Android. Orientasi potret mendatar sahaja. Sudut dan peta skematik tanpa sensor; pautan OSM dan Kiblebulma memerlukan internet. Tiada model deklinasi automatik. Ujian fizikal belum disahkan.
+
+Patch 2.1: initialize q3mode, use currentLocation, preserve hidden alternate panels.
