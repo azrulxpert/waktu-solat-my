@@ -1,3 +1,6 @@
+RC1.2 — 9 Disember 2026
+Buang pautan Kiblebulma; kekalkan Google Qibla Finder. Tiada perubahan JavaScript, sensor, cache atau data. Ujian fizikal iPhone masih perlu disahkan. Rollback: RC1.1.
+
 Waktu Solat MY V2.2 — Edisi Rasmi | Panorama Islamik Dinamik
 7 Disember 2026 | Baseline RC4.6 | Final UAT 25/25 (laporan pengguna)
 Dibangunkan oleh: Azrul - ProxpertDesign (MY)
