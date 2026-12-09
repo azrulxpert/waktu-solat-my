@@ -18,3 +18,9 @@ Patch 2.2 — Simple Qibla: baseline Patch 1, satu kompas, toleransi gerakan 25 
 
 PATCH 2.3 — Smart Alignment
 Penjajaran stabil dipisahkan daripada kelayakan hijau. Hijau memerlukan ketepatan sensor dilaporkan <=5 darjah, rujukan utara ditetapkan, GPS baharu <=100 m, telefon rata <=10 darjah dan kestabilan 700 ms. Android tanpa ketepatan dilaporkan kekal amber. Tiada pengesahan arah fizikal. UAT peranti diperlukan. Gantikan index.html dan README.txt pada dev-v22 sahaja.
+
+
+Patch 2.4A — Sensor Diagnostic & Validation
+Panel diagnostik sedia ada (tertutup secara lalai) diperluas. Salin Diagnostik menggunakan clipboard atau kotak salinan manual. Tiada koordinat GPS tepat, tiada penghantaran automatik. Formula, sensor, syarat hijau dan storan tidak diubah. GPS <=100 m ialah syarat wajib, bukan maklumat sahaja. UAT: iPhone dan HONOR X9c, kompas aktif dan telefon rata; salin laporan ketika hampir sejajar dan selepas stabil. Semak refresh, muzik dan rekod. Preview sahaja.
+
+Patch 2.5A: Android quaternion device frame, projected screen-top matrix fallback, source lock, time-based smoothing (120 ms). iOS WebKit heading retained; iOS portrait only. Accuracy gate unchanged; no green from stability alone. Test physical devices before release.
