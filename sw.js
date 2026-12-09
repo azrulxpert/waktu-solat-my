@@ -1,4 +1,4 @@
-const CACHE='wsmy-shell-v21-02';
+const CACHE='wsmy-shell-v22-01';
 const url=p=>new URL(p,self.registration.scope).href;
 const HOME=url('index.html');
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const response=await fetch(HOME,{cache:'reload'});
  if(!response.ok || !(response.headers.get('content-type')||'').includes('text/html')) throw new Error('App shell unavailable');
  await cache.put(HOME,response);
- await Promise.allSettled(['manifest.webmanifest','icon-192.png','icon-512.png'].map(async p=>{const r=await fetch(url(p),{cache:'reload'});if(r.ok)await cache.put(url(p),r);}));
+ await Promise.all(['manifest.webmanifest','icon-192.png','icon-512.png'].map(async p=>{const r=await fetch(url(p),{cache:'reload'});if(!r.ok)throw new Error('Static asset unavailable');await cache.put(url(p),r);}));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
