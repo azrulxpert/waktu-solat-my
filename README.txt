@@ -1,42 +1,31 @@
-RC1.2 — 9 Disember 2026
-Buang pautan Kiblebulma; kekalkan Google Qibla Finder. Tiada perubahan JavaScript, sensor, cache atau data. Ujian fizikal iPhone masih perlu disahkan. Rollback: RC1.1.
-
-Waktu Solat MY V2.2 — Edisi Rasmi | Panorama Islamik Dinamik
-7 Disember 2026 | Baseline RC4.6 | Final UAT 25/25 (laporan pengguna)
+WAKTU SOLAT MY V2.2.1 — OFFICIAL PRODUCTION RELEASE
+Islamic Ambient Edition | 9 Disember 2026
+Golden Master: RC1.2, diterima pemilik projek. Feature Freeze aktif.
 Dibangunkan oleh: Azrul - ProxpertDesign (MY)
-Percuma, tanpa iklan, tanpa akaun.
+Percuma, tanpa akaun, tanpa iklan.
 
-Pakej: index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, README.txt.
-Perubahan daripada RC4.6: buang label Versi ujian dan jelaskan privasi. Tiada perubahan JavaScript, reka bentuk atau fungsi. SW dan cache asal dikekalkan.
-Deploy ke preview dahulu, kemudian main selepas ujian ringkas. Jangan padam data pelayar. Lihat panduan deployment berasingan.
-Peringatan hanya ketika aplikasi aktif; bukan jaminan notifikasi latar belakang. Data luar talian bergantung pada cache jadual yang tersedia. Imsak dikira 10 minit sebelum Subuh. Panorama ialah ilustrasi, bukan ukuran falak.
+RELEASE NOTES
+Precision Sensor Engine (iOS WebKit, Android quaternion/matriks, smoothing), Dual-State Indicator, Google Qibla Finder, muzik latar, Smart Azan, Tasbih, Doa, Hadis, panorama, PWA dan offline dikekalkan. Hijau hanya bermaksud penjajaran stabil; amber ketepatan kekal jika belum disahkan. Kompas bukan instrumen ukur rasmi. Smart Azan ialah nada peringatan ketika aplikasi aktif, bukan laungan azan atau jaminan notifikasi latar. Audio bergantung pada kebenaran pelayar. Offline bergantung pada jadual/cache tersedia. Imsak dikira 10 minit sebelum Subuh.
+Perubahan rasmi: label V2.2 kepada V2.2.1 pada paparan dan label RC1 pada diagnostik dibuang; README dikemas kini. Tiada perubahan logik.
+UAT dilaporkan pengguna: Patch 2.5A 16/16; RC1 15/18; RC1.1 6/6; RC1.2 3/3. Sedikit sisihan kompas dilaporkan; punca tidak disahkan.
 
-V2.2.1 Islamic Ambient Edition — PREVIEW sahaja.
-Muzik OFF lalai, 20%, ulangan, fade 3s/2s. Audio dicache berasingan selepas pengaktifan; jeda segera 20s ketika peringatan dan apabila tersembunyi. Autoplay/volume bergantung pada pelayar. Uji pada dev-v22, jangan merge main. Sahkan lesen audio sebelum hebahan.
+SYARAT SEBELUM RELEASE AWAM
+Sahkan lesen ambient.mp3 untuk pengedaran web/PWA dan simpan bukti. Lesen tidak disertakan dalam baseline. Jika tidak dibenarkan, tangguhkan release dan dapatkan kelulusan perubahan audio. Tiada deployment dibuat oleh pembantu.
 
-Patch 1: Audio & Qibla Reliability. Audio ON dan volume dipulihkan; sentuhan diperlukan selepas refresh. Loop fallback ended. Kiblat: hijau hanya apabila rujukan disahkan pengguna, GPS baharu <=100m dan ketepatan sensor dilaporkan <=5 darjah. Android tanpa ketepatan kekal anggaran. Uji pada peranti fizikal dan rujukan kiblat sah. Jangan deploy main sebelum UAT.
+DEPLOYMENT
+1. Simpan SHA main semasa dan ID deployment produksi Cloudflare; simpan SHA dev-v22 yang lulus. Pastikan branch production Cloudflare ialah main.
+2. Ekstrak ZIP rasmi; gantikan kesemua tujuh fail di root dev-v22 dalam satu commit. Jangan padam fail konfigurasi lain. Semak diff PR dan pastikan tiada perubahan tidak berkaitan.
+3. Tunggu preview berjaya; buka online dan semak versi, navigasi, rekod. Selepas lesen disahkan, buka PR dev-v22 -> main, semak tujuh fail sepadan ZIP rasmi, merge sendiri. Jika branch divergen, gunakan branch release dari main dengan tujuh fail rasmi dan PR berasingan.
+4. Tunggu deployment production berjaya; buka https://waktu-solat-my.pages.dev/ online, refresh dan jalankan smoke test. Jangan clear site data atau uninstall PWA. Rekod preview dan production berasingan mengikut origin; tidak dipindahkan oleh merge. Backup sedia ada meliputi tasbih, doa kegemaran dan azan, bukan semua tetapan. Simpan salinan penting sebelum naik taraf.
 
-Patch 2.2 — Simple Qibla: baseline Patch 1, satu kompas, toleransi gerakan 25 darjah, hijau kekal bersyarat (kecondongan <=10 darjah). Diagnostik dilipat jika markup sepadan. Tiada pembetulan 45 darjah. UAT fizikal diperlukan.
+ROLLBACK
+Jika regresi kritikal, rollback Cloudflare kepada deployment production sebelum release, dan revert commit/merge release di GitHub main supaya sumber dan deployment sepadan. Buka production online, refresh selepas worker dikemas kini. Jangan padam LocalStorage atau cache audio. Jika rollback ke versi lama, fungsi baharu mungkin tidak tersedia; rekod baharu tidak semestinya boleh dibaca versi lama. Sahkan rekod dan offline selepas rollback. Jangan restore backup tanpa memahami ia boleh menggantikan rekod.
 
-
-PATCH 2.3 — Smart Alignment
-Penjajaran stabil dipisahkan daripada kelayakan hijau. Hijau memerlukan ketepatan sensor dilaporkan <=5 darjah, rujukan utara ditetapkan, GPS baharu <=100 m, telefon rata <=10 darjah dan kestabilan 700 ms. Android tanpa ketepatan dilaporkan kekal amber. Tiada pengesahan arah fizikal. UAT peranti diperlukan. Gantikan index.html dan README.txt pada dev-v22 sahaja.
-
-
-Patch 2.4A — Sensor Diagnostic & Validation
-Panel diagnostik sedia ada (tertutup secara lalai) diperluas. Salin Diagnostik menggunakan clipboard atau kotak salinan manual. Tiada koordinat GPS tepat, tiada penghantaran automatik. Formula, sensor, syarat hijau dan storan tidak diubah. GPS <=100 m ialah syarat wajib, bukan maklumat sahaja. UAT: iPhone dan HONOR X9c, kompas aktif dan telefon rata; salin laporan ketika hampir sejajar dan selepas stabil. Semak refresh, muzik dan rekod. Preview sahaja.
-
-Patch 2.5A: Android quaternion device frame, projected screen-top matrix fallback, source lock, time-based smoothing (120 ms). iOS WebKit heading retained; iOS portrait only. Accuracy gate unchanged; no green from stability alone. Test physical devices before release.
-
-
-WAKTU SOLAT MY V2.2.1 RC1 — 9 Disember 2026
-Baseline: Patch 2.5A (UAT pengguna 16/16). Preview sahaja; feature freeze selepas RC1.
-Release notes: status kestabilan 1 saat (±2° daripada heading terkini, bukan ukuran ketepatan); syarat hijau asal kekal. Pautan Google Qibla Finder dalam panduan lanjutan, tiada koordinat dihantar oleh aplikasi. Kiblebulma kekal. Amiri inline kekal, permintaan Amiri Google Fonts dibuang. Theme-color diselaraskan. Cache shell v22-01: semua aset wajib berjaya sebelum aktivasi; cache audio berasingan kekal. Tiada JSON selepas HTML ditemui.
-Deployment: simpan SHA commit dev-v22 sebelum perubahan. Ekstrak ZIP dan gantikan index.html, README.txt, sw.js, manifest.webmanifest dalam satu commit dev-v22. Tunggu Cloudflare Preview. Buka online dahulu, refresh selepas worker aktif. Jangan padam data laman. Jangan merge main sebelum kelulusan.
-Rollback: revert commit RC1 pada dev-v22 dan deploy semula; buka online supaya shell lama dipasang semula. Jika perlu rollback deployment Cloudflare juga, selaraskan GitHub. Jangan clear LocalStorage atau cache audio. Rekod preview dan production berasingan. Backup dalam Tetapan meliputi tasbih, kegemaran doa dan azan, bukan semua tetapan.
-QA sebenar: node --check 10 skrip + SW; 12 assertion logik sintetik; perbandingan fungsi sensor dan formula; skrip modul lain tidak berubah (kecuali label diagnostik dan tema utama); payload font sama; ID unik; HTML tamat bersih. Ujian fizikal, pelayar, cache migration, clipboard, pautan luar dan API live belum diuji. Tiada audit keselamatan menyeluruh atau jaminan ketepatan sensor.
-Consolidated UAT: 1 refresh/navigasi; 2 waktu solat/zon/Hijri; 3 panorama/tema; 4 iPhone arah fizikal; 5 HONOR arah fizikal; 6 putaran/kecondongan; 7 amber apabila accuracy tidak diketahui; 8 hijau hanya apabila syarat dipenuhi (jika tidak dapat diuji, catat); 9 diagnostik dan salin; 10 pautan peta dan privasi; 11 tasbih/rekod; 12 doa/hadis/kegemaran/kongsi; 13 muzik loop/refresh; 14 azan ketika aktif dan muzik jeda/sambung; 15 PWA pemasangan/ikon; 16 offline selepas online; 17 rekod lama kekal selepas upgrade; 18 backup/restore dengan salinan selamat. Catat peranti dan kegagalan. Feature freeze: hanya pembetulan isu release.
-
-RC1.1 — Final Batch Correction (9 Disember 2026)
-Hijau menunjukkan penjajaran bacaan stabil sahaja (baki mentah/ditapis dan residual <=3°, penjajaran >=700 ms, sampel 1 saat dalam 2°). Amber berasingan menunjukkan ketepatan belum disahkan. Syarat ketepatan asal kekal. Pautan peta di bawah kompas, tanpa koordinat dalam URL. Tiada perubahan cache, sensor, Smart Azan atau rekod.
-Deployment: ganti index.html dan README.txt pada dev-v22 sahaja. Rollback: revert commit RC1.1 ke RC1, buka online; jangan padam data laman.
+SMOKE TEST PRODUCTION
+[ ] 1. URL produksi online, versi V2.2.1, navigasi dan tema.
+[ ] 2. Zon, waktu solat dan kira detik; semak jadual rujukan.
+[ ] 3. Kiblat iPhone/HONOR: arah rujukan fizikal, hijau penjajaran, amber ketepatan, pautan Google.
+[ ] 4. Muzik, ujian peringatan Smart Azan dan jeda/sambung; peringatan sebenar telah lulus UAT preview.
+[ ] 5. Rekod lama tasbih/doa, tetapan dan PWA kekal; offline selepas online.
+[ ] 6. Refresh semula online; tiada ralat kritikal, rekod kekal.
+Production Stable hanya selepas smoke test produksi disahkan.
