@@ -1,4 +1,4 @@
-const CACHE='wsmy-shell-v22-01';
+const CACHE='wsmy-shell-v23-01';
 const url=p=>new URL(p,self.registration.scope).href;
 const HOME=url('index.html');
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -16,6 +16,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const r=event.request;
  if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;
+ if(new URL(r.url).pathname===new URL(url('ramadan-calendar.json')).pathname)return;
  if(r.mode==='navigate'){
  event.respondWith((async()=>{const c=await caches.open(CACHE);try{const fresh=await fetch(r);if(fresh.ok){if([url(''),HOME].includes(new URL(r.url).origin+new URL(r.url).pathname)&&(fresh.headers.get('content-type')||'').includes('text/html'))await c.put(HOME,fresh.clone());return fresh;}throw new Error('Navigation failed');}catch{return await c.match(HOME)||new Response('Aplikasi belum tersedia luar talian. Sambungkan internet dan buka semula.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());
  }else event.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(r)||fetch(r);})());
