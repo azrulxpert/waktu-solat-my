@@ -1,4 +1,4 @@
-const CACHE='wsmy-shell-v23-03';
+const CACHE='wsmy-shell-v23-04';
 const url=p=>new URL(p,self.registration.scope).href;
 const HOME=url('index.html');
 self.addEventListener('install',event=>event.waitUntil((async()=>{
